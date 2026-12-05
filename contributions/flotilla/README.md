@@ -29,6 +29,8 @@ Run each test project in `source/tests` using `dotnet run --project <project-pat
 
 ## Rights and remaining work
 
+Landomatic's original contributions are available under the [MIT license](LICENSE-MIT.txt). The scope is limited to those contributions.
+
 The inspected upstream commit does not contain a project license. Its README includes instructions for compiling an executable to share, but does not specify general modified-version distribution terms. No new license is asserted over Harry's original code. Third-party components retain their own terms; this handoff is not a grant of rights from their authors.
 
 Legacy disabled Steam entries may appear as Hidden; automatic conversion remains unfinished. Profiles save enabled lists, not full Hidden/Off snapshots. General creator-name search is planned. Incoming `#setting` lines are detected but not applied; this does not establish which official releases generate them. Existing sharing infrastructure is retained. Steam rate limiting may temporarily prevent contributor lookup.
