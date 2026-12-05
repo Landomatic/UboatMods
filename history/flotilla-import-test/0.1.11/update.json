@@ -23,6 +23,7 @@
   ],
   "package_sha256": {
     "Flotilla-ImportTest-0.1.11-Easy-Start.zip": "43382ffcea9247dc3fd831a8112867cc8f61947f668604c72680ef1fb24b3c9c",
-    "Flotilla-ImportTest-0.1.11-source.zip": "e98486e27d02977729d91a44d23bbfa6b4861bf6b0fd4db38494bbfb100251ec"
-  }
+    "Flotilla-ImportTest-0.1.11-source-CC-BY-NC.zip": "4e90c98bd0dc52a03864de0d0fa02b792955b90d708904e3217b93f57b73db28"
+  },
+  "contribution_license": "CC BY-NC 4.0 (Landomatic's original contributions)"
 }

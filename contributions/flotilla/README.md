@@ -5,7 +5,7 @@ Independent test changes to [Harry149/Flotilla](https://github.com/Harry149/Flot
 ## Download and review
 
 - [App ZIP: executable + English/Turkish start guides](../../packages/flotilla-import-test/0.1.11/Flotilla-ImportTest-0.1.11-Easy-Start.zip)
-- [Matching source ZIP](../../packages/flotilla-import-test/0.1.11/Flotilla-ImportTest-0.1.11-source.zip)
+- [Matching source ZIP](../../packages/flotilla-import-test/0.1.11/Flotilla-ImportTest-0.1.11-source-CC-BY-NC.zip)
 - [Browse the source](source/)
 - [Short, plain-language changelog](Flotilla-0.1.11-Author-Changelog-Short.txt)
 - [Detailed cumulative changelog](Flotilla-0.1.11-Author-Changelog.txt)
@@ -29,7 +29,7 @@ Run each test project in `source/tests` using `dotnet run --project <project-pat
 
 ## Rights and remaining work
 
-Landomatic's original contributions are available under the [MIT license](LICENSE-MIT.txt). The scope is limited to those contributions.
+Landomatic's original contributions in this distribution are licensed under [CC BY-NC 4.0](LICENSE-CC-BY-NC-4.0.txt). The notice explains the visible credit requirement and the scope of the license. Earlier MIT grants remain in effect for copies released under those terms.
 
 The inspected upstream commit does not contain a project license. Its README includes instructions for compiling an executable to share, but does not specify general modified-version distribution terms. No new license is asserted over Harry's original code. Third-party components retain their own terms; this handoff is not a grant of rights from their authors.
 
