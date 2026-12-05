@@ -1,0 +1,29 @@
+{
+  "project": "Flotilla Import Test",
+  "version": "0.1.11",
+  "date": "2026-12-05",
+  "upstream": "https://github.com/Harry149/Flotilla",
+  "upstream_commit": "5063b958edc88bf0ad83a9dff8a365c827a594bb",
+  "status": "independent review candidate; not merged upstream",
+  "validation": {
+    "assertions": 449,
+    "suites": 7,
+    "publish": "self-contained Windows x64 single executable",
+    "package_crc": "verified",
+    "source_matches_working_tree": true,
+    "patch_applies_to_upstream_base": true
+  },
+  "limits": [
+    "No full official 1.3.3 feature parity claim",
+    "Live Steam removal and launcher refresh remain unverified",
+    "Legacy Hidden-to-Off migration outstanding",
+    "General creator-name search planned",
+    "Embedded share-code mod settings are not applied",
+    "MP boat-resume cause not established; cache clearing unchanged"
+  ],
+  "package_sha256": {
+    "Flotilla-ImportTest-0.1.11-Easy-Start.zip": "43382ffcea9247dc3fd831a8112867cc8f61947f668604c72680ef1fb24b3c9c",
+    "Flotilla-ImportTest-0.1.11-source-CC-BY-NC.zip": "4e90c98bd0dc52a03864de0d0fa02b792955b90d708904e3217b93f57b73db28"
+  },
+  "contribution_license": "CC BY-NC 4.0 (Landomatic's original contributions)"
+}

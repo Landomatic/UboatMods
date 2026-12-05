@@ -1,0 +1,561 @@
+<Window x:Class="Flotilla.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:views="clr-namespace:Flotilla.Views"
+        Title="Flotilla Import Test 0.1.8 — Independent Build"
+        Icon="pack://application:,,,/Flotilla.ico"
+        Width="1280" Height="820" MinWidth="960" MinHeight="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}"
+        Foreground="{StaticResource Text}"
+        FontFamily="{StaticResource Body}"
+        FontSize="14"
+        UseLayoutRounding="True">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="64" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Window.Resources>
+        <ContextMenu x:Key="ProfileMenu" x:Shared="False">
+            <MenuItem Header="View profile without switching" Click="OnProfilePreview"/>
+            <MenuItem Header="Switch to this profile" Click="OnProfileApply"/>
+            <MenuItem Header="Save the mods that are on into it" Click="OnProfileUpdate"/>
+            <MenuItem Header="Share it with a code" Click="OnProfileShare"/>
+            <Separator/>
+            <MenuItem Header="Rename" Click="OnProfileRename"/>
+            <MenuItem Header="Move up" Click="OnProfileUp"/>
+            <MenuItem Header="Move down" Click="OnProfileDown"/>
+            <Separator/>
+            <MenuItem Header="Delete" Click="OnProfileDelete"/>
+        </ContextMenu>
+    </Window.Resources>
+
+    <Border x:Name="Root">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="232"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Border Background="{StaticResource Side}" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Height="64" Margin="22,0,0,0">
+                        <Border Width="28" Height="28" CornerRadius="7" Background="{StaticResource Mark}" BorderBrush="{StaticResource AccentRing}" BorderThickness="1">
+                            <Path Data="{StaticResource IconSonar}" Style="{StaticResource Icon}" Stroke="{StaticResource Accent}" Width="18" Height="18" StrokeThickness="1.6"/>
+                        </Border>
+                        <TextBlock Text="Flotilla Import Test" Foreground="{StaticResource SideText}" Margin="11,0,0,1" VerticalAlignment="Center" FontFamily="{StaticResource Display}" FontStretch="{StaticResource DisplayStretch}" FontWeight="SemiBold" FontSize="20"/>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Top" Margin="14,6,14,0">
+                        <RadioButton x:Name="BrowseTab" Style="{StaticResource Nav}" IsChecked="True" Checked="OnTabChanged" Click="OnTabClick" AutomationProperties.Name="Browse"
+                                     ToolTip="Find mods on the Steam Workshop (Ctrl+1)">
+                            <DockPanel>
+                                <Path Data="{StaticResource IconBrowse}" Style="{StaticResource Icon}"/>
+                                <Border DockPanel.Dock="Right" Background="{StaticResource Chip}" CornerRadius="9" Padding="8,1,8,2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Tiles.Count, StringFormat={}{0:N0}}" FontSize="12" FontWeight="Normal" Foreground="{StaticResource Muted}"/>
+                                </Border>
+                                <TextBlock Text="Browse" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="InstalledTab" Style="{StaticResource Nav}" Checked="OnTabChanged" Click="OnTabClick" AutomationProperties.Name="Installed"
+                                     ToolTip="Switch mods on and off and set their load order (Ctrl+2)">
+                            <DockPanel>
+                                <Path Data="{StaticResource IconInstalled}" Style="{StaticResource Icon}"/>
+                                <Border DockPanel.Dock="Right" Background="{StaticResource Chip}" CornerRadius="9" Padding="8,1,8,2" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Installed.Count}" FontSize="12" FontWeight="Normal" Foreground="{StaticResource Muted}"/>
+                                </Border>
+                                <Ellipse DockPanel.Dock="Right" Width="7" Height="7" Margin="0,0,8,0" Fill="{StaticResource Accent}" VerticalAlignment="Center" ToolTip="Updates are ready">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding UpdateCount}" Value="0">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                                <TextBlock Text="Installed" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="SettingsTab" Style="{StaticResource Nav}" Checked="OnTabChanged" Click="OnTabClick" AutomationProperties.Name="Settings"
+                                     ToolTip="Cache, updates, warnings and folders (Ctrl+3)">
+                            <DockPanel>
+                                <Path Data="{StaticResource IconGear}" Style="{StaticResource Icon}"/>
+                                <TextBlock Text="Settings" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </RadioButton>
+
+                        <RadioButton x:Name="CreditsTab" Style="{StaticResource Nav}" Checked="OnTabChanged" Click="OnTabClick" AutomationProperties.Name="Credits"
+                                     ToolTip="Who makes Flotilla, and how to support it (Ctrl+4)">
+                            <DockPanel>
+                                <Path Data="{StaticResource IconHeart}" Style="{StaticResource Icon}"/>
+                                <TextBlock Text="Credits" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <Button DockPanel.Dock="Bottom" Style="{StaticResource Primary}" Height="44" Margin="14,0,14,16" Click="OnPlay" ToolTip="Starts UBOAT through Steam">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconPlay}" Style="{StaticResource Icon}" Stroke="{StaticResource OnAccent}" Fill="{StaticResource OnAccent}"
+                                  Width="10" Height="11" StrokeThickness="1.4" Margin="0,0,10,0"/>
+                            <TextBlock Text="{Binding Source='Play UBOAT', Converter={StaticResource Upper}}"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Button DockPanel.Dock="Bottom" Style="{StaticResource SideQuiet}" Margin="24,0,14,10" HorizontalAlignment="Left" Click="OnHelp"
+                            ToolTip="A quick tour of Flotilla (F1)" AutomationProperties.Name="Help">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconHelp}" Style="{StaticResource Icon}" Width="15" Height="15" Margin="0,0,10,0"/>
+                            <TextBlock Text="How Flotilla works"/>
+                        </StackPanel>
+                    </Button>
+
+                    <Border DockPanel.Dock="Bottom" DataContext="{Binding Status}" Margin="14,0,14,12" Padding="12" CornerRadius="{StaticResource Round}"
+                            Background="{StaticResource SideSurface}" BorderBrush="{StaticResource SideLine}" BorderThickness="1"
+                            Visibility="{Binding IsWorking, Converter={StaticResource Visible}}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Border Width="40" Height="40" CornerRadius="{StaticResource RoundSmall}" Background="{StaticResource Chip}">
+                                <Grid>
+                                    <Path Data="{StaticResource IconDownload}" Style="{StaticResource Icon}" Stroke="{StaticResource SideMuted}" Width="16" Height="16"/>
+                                    <Border CornerRadius="{StaticResource RoundSmall}">
+                                        <Border.Background>
+                                            <ImageBrush ImageSource="{Binding WorkTile.Thumbnail}" Stretch="UniformToFill"/>
+                                        </Border.Background>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding WorkTitle}" Foreground="{StaticResource SideText}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding WorkDetail}" Margin="0,2,0,0" FontSize="12" Foreground="{StaticResource SideMuted}" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+
+                            <Grid Grid.Row="1" Grid.ColumnSpan="2" Height="4" Margin="0,12,0,0">
+                                <Border CornerRadius="2" Background="{StaticResource Track}"/>
+                                <Border CornerRadius="2" Background="{StaticResource Accent}" RenderTransformOrigin="0,0.5">
+                                    <Border.RenderTransform>
+                                        <ScaleTransform ScaleX="{Binding Progress}"/>
+                                    </Border.RenderTransform>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Grid DockPanel.Dock="Top" Margin="26,22,18,6">
+                        <TextBlock Text="{Binding Source=Profiles, Converter={StaticResource Upper}}" VerticalAlignment="Center" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource SideFaint}"/>
+                        <Button MinWidth="26" Height="26" HorizontalAlignment="Right" Click="OnNewProfile"
+                                ToolTip="Save the mods that are switched on as a new profile" AutomationProperties.Name="New profile">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource IconButton}">
+                                    <Setter Property="Foreground" Value="{StaticResource SideMuted}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Profiles.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Hidden"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <Path Data="{StaticResource IconPlus}" Style="{StaticResource Icon}" Width="12" Height="12" StrokeThickness="1.8"/>
+                        </Button>
+                    </Grid>
+
+                    <Grid Margin="14,0,14,12">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                            <ItemsControl ItemsSource="{Binding Profiles}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button x:Name="Item" Style="{StaticResource ProfileButton}" Click="OnProfilePreview" ContextMenu="{StaticResource ProfileMenu}"
+                                                ToolTip="View this profile without switching. Right-click for more." AutomationProperties.Name="{Binding Name}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path x:Name="Mark" Data="{StaticResource IconLayers}" Style="{StaticResource Icon}" Stroke="{StaticResource SideFaint}" Width="14" Height="14"/>
+                                                <TextBlock x:Name="Label" Grid.Column="1" Text="{Binding Name}" Margin="10,0,8,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding Count}" VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource SideFaint}"
+                                                           ToolTip="Mods in this profile"/>
+                                                <Button x:Name="More" Grid.Column="3" Style="{StaticResource IconButton}" MinWidth="24" Height="24" Margin="4,0,0,0"
+                                                        Click="OnProfileMore" Opacity="0" ContextMenu="{StaticResource ProfileMenu}" AutomationProperties.Name="Profile options">
+                                                    <Path Data="{StaticResource IconMore}" Style="{StaticResource Icon}" Width="14" Height="4" StrokeThickness="2.6"/>
+                                                </Button>
+                                            </Grid>
+                                        </Button>
+                                        <DataTemplate.Triggers>
+                                            <Trigger SourceName="Item" Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="More" Property="Opacity" Value="1"/>
+                                            </Trigger>
+                                            <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                <Setter TargetName="Mark" Property="Data" Value="{StaticResource IconCheck}"/>
+                                                <Setter TargetName="Mark" Property="Stroke" Value="{StaticResource Accent}"/>
+                                                <Setter TargetName="Label" Property="Foreground" Value="{StaticResource SideText}"/>
+                                                <Setter TargetName="Label" Property="FontWeight" Value="SemiBold"/>
+                                                <Setter TargetName="Item" Property="ToolTip" Value="This profile is on. Right-click for more."/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+
+                        <StackPanel Margin="12,2,4,0" VerticalAlignment="Top">
+                            <StackPanel.Style>
+                                <Style TargetType="StackPanel">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Profiles.Count}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </StackPanel.Style>
+                            <TextBlock Text="Save the mods you have switched on as a profile, then swap between setups in one click."
+                                       FontSize="12.5" LineHeight="19" TextWrapping="Wrap" Foreground="{StaticResource SideFaint}"/>
+                            <Button Style="{StaticResource SideQuiet}" Margin="0,8,0,0" HorizontalAlignment="Left" Click="OnNewProfile">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{StaticResource IconPlus}" Style="{StaticResource Icon}" Width="11" Height="11" StrokeThickness="1.8" Margin="0,0,8,0"/>
+                                    <TextBlock Text="New profile"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="64"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.RowSpan="2" Margin="{StaticResource PaperMargin}" Background="{StaticResource Paper}"
+                        BorderBrush="{StaticResource PaperLine}" BorderThickness="{StaticResource PaperEdge}"/>
+
+                <views:WorkshopView x:Name="Browse" Grid.Row="1" Margin="{StaticResource PaperInset}" ClipToBounds="True"/>
+                <views:InstalledView x:Name="InstalledPage" Grid.Row="1" Margin="{StaticResource PaperInset}" ClipToBounds="True" Visibility="Collapsed"/>
+                <views:SettingsView x:Name="SettingsPage" Grid.Row="1" Margin="{StaticResource PaperInset}" ClipToBounds="True" Visibility="Collapsed"/>
+                <views:CreditsView x:Name="CreditsPage" Grid.Row="1" Margin="{StaticResource PaperInset}" ClipToBounds="True" Visibility="Collapsed"/>
+                <views:ModPage x:Name="Details" Grid.RowSpan="2" Margin="{StaticResource PaperInsetFull}" ClipToBounds="True" Visibility="Collapsed"/>
+
+                <Grid Margin="28,0,12,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1000*" MaxWidth="520"/>
+                        <ColumnDefinition Width="*" MinWidth="40"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="SearchBox" Style="{StaticResource Search}" Tag="Search mods" VerticalAlignment="Center"
+                             WindowChrome.IsHitTestVisibleInChrome="True" TextChanged="OnSearch" AutomationProperties.Name="Search mods"/>
+
+                    <StackPanel x:Name="Downloads" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                Margin="16,0" Visibility="Collapsed" WindowChrome.IsHitTestVisibleInChrome="True" Background="Transparent"
+                                ToolTip="Times Flotilla has been downloaded from GitHub, counting updates">
+                        <Path x:Name="DownloadsIcon" Data="{StaticResource IconDownload}" Style="{StaticResource Icon}" Stroke="{StaticResource AccentText}" Width="14" Height="14" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="DownloadsText" VerticalAlignment="Center" FontSize="13" Foreground="{StaticResource Soft}" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource Caption}" Margin="2,0,10,0" Click="OnHelp" ToolTip="How Flotilla works (F1)" AutomationProperties.Name="Help">
+                            <Path Data="{StaticResource IconHelp}" Style="{StaticResource Icon}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  Width="16" Height="16" StrokeThickness="1.5"/>
+                        </Button>
+                        <Button Style="{StaticResource Caption}" Click="OnMinimize" AutomationProperties.Name="Minimise">
+                            <Path Data="{StaticResource IconMinimize}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" Width="10" Height="10"/>
+                        </Button>
+                        <Button Style="{StaticResource Caption}" Click="OnMaximize" AutomationProperties.Name="Maximise">
+                            <Path x:Name="MaximizeGlyph" Data="{StaticResource IconMaximize}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" Width="10" Height="10"/>
+                        </Button>
+                        <Button Style="{StaticResource CaptionClose}" Click="OnClose" AutomationProperties.Name="Close">
+                            <Path Data="{StaticResource IconClose}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1" Width="10" Height="10"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <Border Grid.Row="1" DataContext="{Binding Status}" Margin="0,0,28,24" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                        MaxWidth="460" Padding="14,10,8,10" CornerRadius="{StaticResource Round}" Background="{StaticResource Raised}" BorderBrush="{StaticResource Ghost}" BorderThickness="1"
+                        Visibility="{Binding HasMessage, Converter={StaticResource Visible}}">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="24" ShadowDepth="8" Direction="270" Opacity="0.4" Color="Black"/>
+                    </Border.Effect>
+                    <DockPanel>
+                        <Path Width="15" Height="15" Margin="0,0,12,0">
+                            <Path.Style>
+                                <Style TargetType="Path" BasedOn="{StaticResource Icon}">
+                                    <Setter Property="Data" Value="{StaticResource IconCheck}"/>
+                                    <Setter Property="Stroke" Value="{StaticResource AccentText}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsError}" Value="True">
+                                            <Setter Property="Stroke" Value="{StaticResource Danger}"/>
+                                            <Setter Property="Data" Value="{StaticResource IconWarning}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Path.Style>
+                        </Path>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource IconButton}" MinWidth="28" Height="28" Margin="10,0,0,0" VerticalAlignment="Center"
+                                Click="OnDismissToast" AutomationProperties.Name="Dismiss">
+                            <Path Data="{StaticResource IconClose}" Style="{StaticResource Icon}" Width="9" Height="9" StrokeThickness="1.4"/>
+                        </Button>
+                        <TextBlock Text="{Binding Message}" VerticalAlignment="Center" FontSize="13.5" TextWrapping="Wrap" LineHeight="20"/>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="TutorialLayer" Grid.ColumnSpan="2" Background="#99020809" Visibility="Collapsed">
+                <Border Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,16" Padding="36,30,36,26" CornerRadius="{StaticResource RoundLarge}"
+                        Background="{StaticResource Raised}" BorderBrush="{StaticResource AccentRing}" BorderThickness="1">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="60" ShadowDepth="18" Direction="270" Opacity="0.6" Color="Black"/>
+                    </Border.Effect>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                    <StackPanel>
+                        <Grid>
+                            <Border Width="56" Height="56" CornerRadius="28" HorizontalAlignment="Left" Background="{StaticResource Mark}"
+                                    BorderBrush="{StaticResource AccentRing}" BorderThickness="1">
+                                <Path x:Name="TutorialIcon" Style="{StaticResource Icon}" Stroke="{StaticResource Accent}" Width="24" Height="24" StrokeThickness="1.6"/>
+                            </Border>
+                            <Button Style="{StaticResource Quiet}" HorizontalAlignment="Right" VerticalAlignment="Top" Content="Skip tour" Click="OnTutorialClose"/>
+                        </Grid>
+                        <TextBlock x:Name="TutorialStep" Margin="0,20,0,0" FontSize="12.5" FontWeight="SemiBold" Foreground="{StaticResource AccentText}"/>
+                        <TextBlock x:Name="TutorialTitle" Margin="0,4,0,0" FontFamily="{StaticResource Display}" FontStretch="{StaticResource DisplayStretch}" FontWeight="SemiBold"
+                                   FontSize="28" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="TutorialBody" Margin="0,10,0,0" FontSize="14.5" LineHeight="23" TextWrapping="Wrap" Foreground="{StaticResource Soft}"/>
+                        <ItemsControl x:Name="TutorialTips" Margin="0,14,0,0" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel Margin="0,0,0,8">
+                                        <Path Data="{StaticResource IconCheck}" Style="{StaticResource Icon}" Stroke="{StaticResource Accent}" Width="12" Height="12"
+                                              StrokeThickness="2.2" Margin="0,5,12,0" VerticalAlignment="Top"/>
+                                        <TextBlock Text="{Binding}" FontSize="13.5" LineHeight="21" TextWrapping="Wrap" Foreground="{StaticResource Text}"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Grid Margin="0,22,0,0">
+                            <ItemsControl x:Name="TutorialDots" VerticalAlignment="Center" Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border x:Name="Dot" Width="8" Height="8" Margin="0,0,6,0" CornerRadius="{StaticResource RoundSmall}" Background="{StaticResource Ghost}"/>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding}" Value="True">
+                                                <Setter TargetName="Dot" Property="Width" Value="22"/>
+                                                <Setter TargetName="Dot" Property="Background" Value="{StaticResource Accent}"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="TutorialBack" Style="{StaticResource GhostButton}" Content="Back" Margin="0,0,10,0" Click="OnTutorialBack"/>
+                                <Button x:Name="TutorialNext" Style="{StaticResource Primary}" MinWidth="110" Click="OnTutorialNext"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="HistoryLayer" Grid.ColumnSpan="2" Background="#B3020809" Visibility="Collapsed" MouseLeftButtonDown="OnLayerBackground">
+                <Border Width="600" MaxHeight="640" Margin="0,40" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24,28,20" CornerRadius="{StaticResource RoundLarge}"
+                        Background="{StaticResource Raised}" BorderBrush="{StaticResource Ghost}" BorderThickness="1" MouseLeftButtonDown="OnPanelClick">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="60" ShadowDepth="18" Direction="270" Opacity="0.6" Color="Black"/>
+                    </Border.Effect>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top">
+                            <TextBlock Text="{Binding Source='History', Converter={StaticResource Upper}}" FontFamily="{StaticResource Display}" FontStretch="{StaticResource DisplayStretch}" FontWeight="SemiBold" FontSize="24"/>
+                            <TextBlock Text="Flotilla keeps a copy of your setup each time it changes: which mods were on, their order and their versions. Restore one to go back to it."
+                                       Margin="0,6,0,14" FontSize="13.5" LineHeight="20" TextWrapping="Wrap" Foreground="{StaticResource Soft}"/>
+                        </StackPanel>
+                        <Button DockPanel.Dock="Bottom" Style="{StaticResource GhostButton}" Content="Close" HorizontalAlignment="Right" Margin="0,14,0,0" Click="OnCloseLayers"/>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                            <ItemsControl ItemsSource="{Binding Snapshots}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,0,8" Padding="16,12" CornerRadius="{StaticResource Round}" Background="{StaticResource Card}" BorderBrush="{StaticResource CardLine}" BorderThickness="1">
+                                            <DockPanel>
+                                                <Button x:Name="Restore" DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Height="32" Padding="14,0" FontSize="13"
+                                                        VerticalAlignment="Center" Content="Restore" Click="OnRestore"/>
+                                                <StackPanel Margin="0,0,14,0">
+                                                    <TextBlock FontSize="14" FontWeight="SemiBold">
+                                                        <Run Text="{Binding When, Mode=OneWay}"/><Run Text="  ·  " Foreground="{StaticResource Faint}"/><Run Text="{Binding Reason, Mode=OneWay}" FontWeight="Normal" Foreground="{StaticResource Soft}"/>
+                                                    </TextBlock>
+                                                    <TextBlock Margin="0,3,0,0" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource Muted}">
+                                                        <Run Text="{Binding Count, Mode=OneWay}"/><Run Text=". "/><Run Text="{Binding Change, Mode=OneWay}"/>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                <Setter TargetName="Restore" Property="IsEnabled" Value="False"/>
+                                                <Setter TargetName="Restore" Property="Content" Value="Current"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="OrderLayer" Grid.ColumnSpan="2" Background="#B3020809" Visibility="Collapsed" MouseLeftButtonDown="OnLayerBackground">
+                <Border Width="600" MaxHeight="660" Margin="0,40" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24,28,20" CornerRadius="{StaticResource RoundLarge}"
+                        Background="{StaticResource Raised}" BorderBrush="{StaticResource Ghost}" BorderThickness="1" MouseLeftButtonDown="OnPanelClick">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="60" ShadowDepth="18" Direction="270" Opacity="0.6" Color="Black"/>
+                    </Border.Effect>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding Source='Best load order', Converter={StaticResource Upper}}" FontFamily="{StaticResource Display}" FontStretch="{StaticResource DisplayStretch}" FontWeight="SemiBold" FontSize="24"/>
+                                <ContentControl Style="{StaticResource BetaChip}"/>
+                            </StackPanel>
+                            <TextBlock x:Name="OrderSummary" Margin="0,6,0,14" FontSize="13.5" LineHeight="20" TextWrapping="Wrap" Foreground="{StaticResource Soft}"/>
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                            <Button Style="{StaticResource GhostButton}" Content="Keep my order" Margin="0,0,10,0" Click="OnCloseLayers"/>
+                            <Button Style="{StaticResource Primary}" Content="Use this order" MinWidth="120" Click="OnUseOrder"/>
+                        </StackPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                            <ItemsControl x:Name="OrderRows" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="0,10" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+                                            <DockPanel>
+                                                <TextBlock Text="{Binding Number}" Width="28" FontFamily="{StaticResource Display}" FontWeight="SemiBold" FontSize="15"
+                                                           Foreground="{StaticResource Muted}" VerticalAlignment="Top"/>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Move}" Margin="14,2,0,0" FontSize="12.5" Foreground="{StaticResource AccentText}" VerticalAlignment="Top"/>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" FontFamily="{StaticResource Display}" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding Reason}" Margin="0,2,0,0" FontSize="12.5" LineHeight="18" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                                                               Visibility="{Binding Reason, Converter={StaticResource VisibleWhenSet}}"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="EditorLayer" Grid.ColumnSpan="2" Background="#B3020809" Visibility="Collapsed" MouseLeftButtonDown="OnLayerBackground">
+                <Border Width="680" MaxHeight="700" Margin="0,40" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24,28,20" CornerRadius="{StaticResource RoundLarge}"
+                        Background="{StaticResource Raised}" BorderBrush="{StaticResource Ghost}" BorderThickness="1" MouseLeftButtonDown="OnPanelClick">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="60" ShadowDepth="18" Direction="270" Opacity="0.6" Color="Black"/>
+                    </Border.Effect>
+                    <DockPanel>
+                        <StackPanel DockPanel.Dock="Top">
+                            <TextBlock x:Name="EditorTitle" FontFamily="{StaticResource Display}" FontStretch="{StaticResource DisplayStretch}" FontWeight="SemiBold" FontSize="24" TextTrimming="CharacterEllipsis"/>
+                            <ItemsControl x:Name="EditorFiles" Margin="0,10,0,0" Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <RadioButton Style="{StaticResource Pill}" GroupName="EditorFile" Content="{Binding Name}" Click="OnEditorFile"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock x:Name="EditorAbout" Margin="0,10,0,0" FontSize="13" LineHeight="19" TextWrapping="Wrap" Foreground="{StaticResource Soft}"/>
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Bottom" Margin="0,14,0,0">
+                            <TextBlock x:Name="EditorHint" Margin="0,0,0,10" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource Danger}"
+                                       Visibility="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource VisibleWhenSet}}"/>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Left" Style="{StaticResource Quiet}" Content="Open the file instead" Click="OnEditorOpenFile"/>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <Button Style="{StaticResource GhostButton}" Content="Cancel" Margin="0,0,10,0" Click="OnCloseLayers"/>
+                                    <Button Style="{StaticResource Primary}" Content="Save" MinWidth="100" Click="OnEditorSave"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </StackPanel>
+                        <ScrollViewer Margin="0,14,0,0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                            <ItemsControl x:Name="EditorFields" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Padding="0,12" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+                                            <DockPanel>
+                                                <Grid DockPanel.Dock="Right" Width="180" Margin="20,0,0,0" VerticalAlignment="Top">
+                                                    <ToggleButton x:Name="Switch" Style="{StaticResource Switch}" HorizontalAlignment="Right" IsChecked="{Binding IsOn}"
+                                                                  Visibility="Collapsed" AutomationProperties.Name="{Binding Label}"/>
+                                                    <TextBox x:Name="Entry" Style="{StaticResource Field}" Height="34" Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
+                                                             AutomationProperties.Name="{Binding Label}"/>
+                                                </Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Label}" FontSize="14" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{Binding Description}" Margin="0,3,0,0" FontSize="12.5" LineHeight="18" TextWrapping="Wrap" Foreground="{StaticResource Muted}"
+                                                               Visibility="{Binding Description, Converter={StaticResource VisibleWhenSet}}"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </Border>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding IsSwitch}" Value="True">
+                                                <Setter TargetName="Switch" Property="Visibility" Value="Visible"/>
+                                                <Setter TargetName="Entry" Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </Grid>
+
+            <Grid x:Name="DialogLayer" Grid.ColumnSpan="2" Background="#B3020809" Visibility="Collapsed">
+                <Border Width="440" Margin="0,40" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24" CornerRadius="{StaticResource RoundLarge}"
+                        Background="{StaticResource Raised}" BorderBrush="{StaticResource Ghost}" BorderThickness="1">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="60" ShadowDepth="18" Direction="270" Opacity="0.6" Color="Black"/>
+                    </Border.Effect>
+                    <DockPanel>
+                        <TextBlock x:Name="DialogTitle" DockPanel.Dock="Top" FontFamily="{StaticResource Display}" FontStretch="{StaticResource DisplayStretch}" FontWeight="SemiBold" FontSize="22" TextWrapping="Wrap"/>
+                        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+                            <Button x:Name="DialogCancel" Style="{StaticResource GhostButton}" Content="Cancel" Margin="0,0,10,0" Click="OnDialogCancel"/>
+                            <Button x:Name="DialogConfirm" Style="{StaticResource Primary}" MinWidth="100" Click="OnDialogConfirm"/>
+                        </StackPanel>
+                        <TextBlock x:Name="DialogHint" DockPanel.Dock="Bottom" Margin="0,8,0,0" FontSize="12.5" TextWrapping="Wrap" Foreground="{StaticResource Danger}"
+                                   Visibility="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource VisibleWhenSet}}"/>
+                        <StackPanel x:Name="DialogHours" DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,14,0,0" Visibility="Collapsed">
+                            <RadioButton x:Name="Hours24" Style="{StaticResource Pill}" GroupName="ShareHours" Content="24 hours" IsChecked="True"/>
+                            <RadioButton x:Name="Hours48" Style="{StaticResource Pill}" GroupName="ShareHours" Content="48 hours"/>
+                            <RadioButton x:Name="Hours72" Style="{StaticResource Pill}" GroupName="ShareHours" Content="72 hours"/>
+                        </StackPanel>
+                        <TextBox x:Name="DialogInput" DockPanel.Dock="Bottom" Style="{StaticResource Field}" Margin="0,16,0,0" MaxLength="40" TextChanged="OnDialogInput" AutomationProperties.Name="Name"/>
+                        <ScrollViewer x:Name="DialogScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                            <TextBlock x:Name="DialogText" Margin="0,8,0,0" FontSize="13.5" LineHeight="21" TextWrapping="Wrap" Foreground="{StaticResource Soft}"
+                                       Visibility="{Binding Text, RelativeSource={RelativeSource Self}, Converter={StaticResource VisibleWhenSet}}"/>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
