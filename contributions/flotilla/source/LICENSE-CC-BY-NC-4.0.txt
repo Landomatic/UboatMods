@@ -1,0 +1,24 @@
+Copyright (c) 2026 Landomatic
+https://github.com/Landomatic
+
+Landomatic's original contributions to Flotilla Import Test are licensed
+under Creative Commons Attribution-NonCommercial 4.0 International
+(CC BY-NC 4.0).
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+Scope
+This license covers only Landomatic's original contributions. Harry149's
+upstream code and assets and third-party components remain subject to
+their respective rights and terms.
+Upstream: https://github.com/Harry149/Flotilla
+
+Attribution
+When sharing the licensed material or adaptations, provide visible credit
+to Landomatic, retain the copyright notice, link to the license, and
+indicate any changes. Give credit in a reasonable user-facing place,
+such as the download page, documentation, or an About/Credits screen.
+Suggested credit: Includes Flotilla Import Test changes by Landomatic.
+
+Earlier distributions
+This notice applies to this distribution. It does not withdraw any rights
+already granted under MIT for earlier distributions.

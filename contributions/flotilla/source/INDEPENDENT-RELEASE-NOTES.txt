@@ -1,0 +1,20 @@
+Flotilla Import Test 0.1.11 — independent release candidate
+
+CREATOR LOOKUP FIX IN 0.1.11
+Steam can temporarily reject creator lookups with HTTP 429 (too many requests). Previously the mod page silently fell back to the uploader and could not retry during the session. It now shows a clear message, preserves any known names and offers Refresh creators under the creator list. A refresh bypasses cached metadata but respects Steam's Retry-After waiting period. Reopening a mod page can retry an unsuccessful lookup. A working connection and Steam accepting the request are still required; this update cannot force Steam to return collaborator names while it is rate limiting.
+Creator-name search is planned separately and is not included in this release.
+
+NEW IN 0.1.11
+Mod pages now show the official Workshop creators as comma-separated names, for example MaGlas, Landomatic. Click any name to see that person's UBOAT mods, including collaborations. Steam's public pages supply the contributor list, cached for one day. A failed refresh keeps cached names; without cached contributors the original uploader remains the fallback. Author browsing checks all accessible pages. Search, favourites and Hide installed still apply; private/unavailable items and mods absent from the current catalogue may not appear.
+Only the selected Hidden, Off or On button has a gold ring, using the same gold as issue text. Unselected options have flat fills without borders.
+Folder shortcuts now say Open local mods folder in Installed > More and Local mods folder in Settings > Folders. Workshop Folder remains separate.
+
+ALSO INCLUDED
+Installed > More now has Hide all mods, Disable all mods and Turn on all mods. These actions apply to the whole list regardless of filters. Hide all preserves subscriptions and parks local folders outside Mods. Disable all leaves already Hidden mods hidden. Turn on all restores hidden mods and enables all available entries. Missing or invalid entries cannot be hidden or enabled.
+The three row selectors are equally sized with bolder text and stronger selected outlines.
+Settings > Folders and Installed > More now include a Workshop Folder shortcut. It uses Steam's library records, preferring UBOAT's library even on another drive. It opens UBOAT's steamapps/workshop/content/494840 folder, not your local Mods folder.
+Count me as a sailor is usable again in Settings. Your existing preference is retained; new settings default off. When enabled, this sends a random installation ID and the app version to Flotilla's counting service every four minutes while open. Turning it off removes the ID from the count. Public totals can still be read while off. Automatic error reports and official app updates remain disabled.
+Legacy disabled Workshop entries may still appear as Hidden because older builds set Steam's hide flag. This release does not automatically convert them. Choose Off to make one visible while keeping it disabled; Steam may need restarting to refresh its launcher list.
+Close the older test version before opening this one. Test versions share their own saved profiles and settings; you do not need to copy those files into this folder.
+
+Validation: all seven regression suites passed (449 assertions, including the saved live WWRadio contributor panel). Windows x64 self-contained single-file publish succeeded. ZIP CRC, exact EXE/English/Turkish contents and executable byte equality verified. Cumulative patch applies to public base 5063b958edc88bf0ad83a9dff8a365c827a594bb. Counting requests used a mock service; no live counting requests, Steam subscriptions or mod folders were changed during testing. Live launcher refresh after visibility changes remains unverified. Legacy Hidden-to-Off migration remains outstanding. Prior ZIPs and Desktop executables were kept; nothing published upstream.

@@ -1,0 +1,35 @@
+Flotilla test version: changes through 0.1.11
+
+These changes were made to the older public source we started with. Some may overlap with newer official Flotilla releases. This is a separate test version; the original app and source were kept intact.
+
+- Fixed imports so choosing Steam subscriptions actually uses Steam's Workshop folders, including libraries on another drive. Failed Steam installs no longer switch to local downloads without telling the user.
+
+- Added a repair option for mods previously downloaded into the local Mods folder. It checks the Workshop copies before switching to them and keeps the old local files.
+
+- Improved importing unavailable or unlisted mods. Flotilla tries the Workshop ID directly when possible, keeps failed entries in their original positions, and shows one report with links and a retry button. It cannot bypass Steam's access restrictions.
+
+- Added profile previews so users can inspect a saved list before switching to it. The test app also copies existing profiles from regular Flotilla at startup without changing the originals.
+
+- Added three choices for each mod: Hidden, Off and On. Off keeps the mod visible in the game launcher but disabled. Hidden removes it from the launcher without deleting it or cancelling its subscription. Hidden local mods are held in a separate folder and restored when switched back to Off or On.
+
+- Added Hide all, Disable all and Turn on all to the More menu. Disable all leaves already-hidden mods hidden. Added Delete all managed mods, with confirmation and a report. Manually installed mods and local folders without Flotilla download records are kept and listed for the user.
+
+- Fixed the filter menus and added filters for on, off, hidden, local, Workshop and missing mods. Searching temporarily ignores these filters. Mod settings/data folders are no longer mistaken for actual installed mods.
+
+- Added Workshop folder shortcuts and clearer labels for the local Mods folder. Made the three mod buttons easier to read, with a gold outline around the selected choice.
+
+- Added all officially listed Workshop creators to mod pages, separated by commas. Each name can be clicked to browse that person's mods, including collaborations. Added a refresh button and an explanation when Steam temporarily blocks the lookup.
+
+- Updated the tour and settings explanations, especially the difference between local update backups and Steam-managed updates. Existing backups are kept; Steam updates do not receive Flotilla's automatic local backups.
+
+- Made separate, ready-to-run ZIPs with the app and short English/Turkish guides. Restored the optional sailor-count switch. Official app updates and automatic error reports remain disabled in this test version.
+
+Checks and remaining work
+
+449 automated checks passed, and the ZIP and build were checked. Many Steam and removal checks used test files and simulated responses, so real-world testing is still needed.
+
+Older disabled Workshop mods can still appear as Hidden; automatically converting those old entries to Off remains unfinished. Profiles save which mods are enabled, not every Hidden/Off choice. General searching by creator name is still planned. Newer share codes containing mod settings are detected, but those settings are not applied.
+
+Cache clearing was not changed. A reported multiplayer boat-resume issue is still being investigated; we have not established that Flotilla caused it.
+
+A longer changelog, source ZIP and a file containing all proposed code changes are available for review. Nothing has been published upstream.
