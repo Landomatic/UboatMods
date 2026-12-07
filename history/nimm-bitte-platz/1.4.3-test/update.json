@@ -133,8 +133,8 @@
     },
     {
       "path": "tests/nimm-bitte-platz/NimmBittePlatz.OfflineTests.csproj",
-      "bytes": 465,
-      "sha256": "197e6f3a351e1c088f644d05558fa423dbdac3cc18a6ba115d93a21ebf181962"
+      "bytes": 464,
+      "sha256": "9513d80bb5bca7560536ae3cf661fd39ae2b6d6fb3a3c44c70f4895173786ee2"
     },
     {
       "path": "tests/nimm-bitte-platz/Program.cs",
