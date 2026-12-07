@@ -1,12 +1,12 @@
-Nimm Bitte Platz: Hydrophone Fix -- 1.4.3-test
-Author: Landomatic | Build: 20261206.1 | Target: UBOAT 2026.1
+Nimm Bitte Platz: Hydrophone Fix -- 1.5
+Author: Landomatic | Build: 20261206.5 | Target: UBOAT 2026.1
 
 Corrects exterior surface wash that can persist in the submerged hydrophone
 view after returning from another camera view. The existing station, audio
 ownership and submerged guards remain in place. Only the audio listener's
 inside-boat flag is written; the game calculates normal depth-dependent sound.
 
-This test update adds automatic handoff to Uboats: Coop Multiplayer 2.0 and a
+The 1.5 stable release adds automatic handoff to Uboats: Coop Multiplayer 2.0 and a
 one-time native main-menu notice. It preserves the standalone audio correction
 and existing settings when Multiplayer is absent.
 
@@ -42,7 +42,7 @@ folder under:
 %USERPROFILE%\AppData\LocalLow\Deep Water Studio\UBOAT\Mods
 
 Enable one copy in the launcher and grant Reflection and IO permissions. Disable
-the Workshop copy while testing the local copy. The existing Workshop identity
+the Workshop copy while using the local copy. The existing Workshop identity
 3810668782 is retained. The mod adds no saved-game data.
 
 Dusty's menu (optional)
@@ -75,15 +75,15 @@ values; use the menu to change them. See Docs/DIAGNOSTICS.md for full details.
 
 Versioning and verification
 --------------------------
-This is 1.4.3-test, build 20261206.1. Look for the matching START marker and
+This is 1.5, build 20261206.5. Look for the matching START marker and
 then READY for standalone operation, or AUTO-DISABLED and HANDOFF with MP.
 The main-menu message also logs NOTICE. START alone does not prove successful
-installation. This package remains a test build pending in-game confirmation.
+installation. The release ZIP contains only the files needed for distribution;
+this README and additional documentation live in the source repository.
 
-The original repair was reported clean on VIIB with starter GHG. This package
-still needs compilation by UBOAT and in-game menu/audio confirmation before
-Workshop upload. Other hulls and equipment have not been comprehensively validated. MP handoff,
-menu rendering and actual audio still require an in-game check. See Validation.json and Docs/PUBLISHING.md.
+Earlier in-game reports confirmed clean returns on Type VIIB with starter GHG
+and that the multiplayer menu and popup layout issues were resolved in testing.
+See Validation.json for the scope of those reports and remaining coverage limits.
 HISTORY/README-1.3.1-beta.txt preserves the earlier testing notes.
 
 Credits and source

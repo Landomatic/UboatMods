@@ -1,3 +1,11 @@
+# Changes
+
+## 1.5 — First stable release
+
+- Keep the multiplayer handoff for this launch and show the full mod name and detected multiplayer version in the notice.
+- Wait for the multiplayer menu to initialize before showing the notice; leave room below the text for Confirm and restore the shared button afterward.
+- Update the Workshop artwork and ship the trimmed distribution ZIP.
+
 ## 1.4.3-test — 2026-12-06
 
 - Automatically yield to the loaded Uboats: Coop Multiplayer 2.0 integration for this launch, preserving launcher selection and saved preferences.
@@ -7,7 +15,6 @@
 - GHG 360 remains a separate companion; its rotation/brush-noise features are not bundled in the supplied MP 2.0 package.
 - Test build: in-game compilation, menu and audio validation remain pending.
 
-# Changes
 
 ## 1.4.2 — build 20261024.3
 

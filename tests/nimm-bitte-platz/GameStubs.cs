@@ -15,9 +15,17 @@ namespace UnityEngine
         public static void DontDestroyOnLoad(Object value) { }
     }
     public class MonoBehaviour : Object { public bool isActiveAndEnabled = true; }
+    public class Component : Object { public Object transform; }
+    public struct Vector2
+    {
+        public float x, y;
+        public Vector2(float x, float y) { this.x = x; this.y = y; }
+    }
+    public class RectTransform : Object { public Vector2 anchoredPosition; }
     public class GameObject : Object
     {
         public static int Created;
+        public bool activeInHierarchy = true;
         public GameObject(string name) { Created++; }
         public T AddComponent<T>() where T : new() { return new T(); }
     }
@@ -79,7 +87,7 @@ namespace DWS.Common.InjectionFramework
 }
 namespace UBOAT.Game.Core.Mods
 {
-    public class Mod { public Assembly Assembly; public string Id = "test"; }
+    public class Mod { public Assembly Assembly; public string Id = "test"; public string Path = "test-path"; }
     public interface IModManager { Mod[] LoadedMods { get; } }
     public class ModManager : IModManager
     {
@@ -94,11 +102,14 @@ namespace UBOAT.Game.UI
 {
     public class ConfirmationPopupUI
     {
+        private readonly UnityEngine.Component buttonConfirm = new UnityEngine.Component { transform = new UnityEngine.RectTransform() };
+        public UnityEngine.RectTransform ConfirmRect { get { return (UnityEngine.RectTransform)buttonConfirm.transform; } }
         public bool IsOpen;
         public bool ThrowOpen;
         public int OpenCalls;
         public string Title, Description;
         public bool ShowCancel;
+        public void Close() { IsOpen = false; }
         public void Open(string title, string description, bool showCancel)
         {
             if (ThrowOpen) throw new InvalidOperationException("simulated popup failure");

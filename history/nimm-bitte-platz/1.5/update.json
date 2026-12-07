@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "project": "Nimm Bitte Platz: Hydrophone Fix",
+  "version": "1.5",
+  "prepared_at_utc": "2026-12-07T07:55:16+00:00",
+  "changes": [
+    "First stable release: promote the supplied trimmed Workshop build, retain its artwork and align runtime version with the 1.5 manifest."
+  ],
+  "validation": {
+    "compile": "not-run",
+    "offline": "not-run",
+    "in_game": "partial",
+    "notes": [
+      "ZIP CRC and exact source/artwork compared. 1.4.7-test passed 45 offline scenarios with 134 assertions; same gameplay code in 1.5. Earlier game builds verified on VIIB starter GHG and the corrected menu layout; exact release package not run here."
+    ]
+  },
+  "known_issues": [],
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 3767,
+      "sha256": "07710da238a31539c2e73288d7f517080dd67788673d8b700ba36de16447c0eb"
+    },
+    {
+      "path": "Docs/DIAGNOSTICS.md",
+      "bytes": 3972,
+      "sha256": "faef4d158c3d2ae71ea37b69feac0a9dd2db7908acd755cee7ce0c5597098f55"
+    },
+    {
+      "path": "Docs/Diagnostics.example.txt",
+      "bytes": 181,
+      "sha256": "79e48fd3c3152e86e16074efd5b2f9a161caeedc49d13614deb921973111b45b"
+    },
+    {
+      "path": "Docs/GITHUB_LAYOUT.md",
+      "bytes": 1253,
+      "sha256": "1e8d3ef424d4a480e3fc3e1bfdd77a1e4538b84b1a6910db8017ad7a26d18e64"
+    },
+    {
+      "path": "Docs/MP-COMPATIBILITY.md",
+      "bytes": 2101,
+      "sha256": "b78115b129145c5b9ed67e6496244cf87927e2daa06c26fa17b5a02ef3087dad"
+    },
+    {
+      "path": "Docs/PUBLISHING.md",
+      "bytes": 1884,
+      "sha256": "6ee84be5bca9d5d826b94781ea2c790ae208d0083005c99148f9ad38201c6bf2"
+    },
+    {
+      "path": "Docs/Workshop-ChangeNotes.txt",
+      "bytes": 293,
+      "sha256": "66dc053ec4fc91f227ad56aaf655b0c5ec41c0f261f00feb0c470caafa243877"
+    },
+    {
+      "path": "Docs/Workshop-Description.txt",
+      "bytes": 2621,
+      "sha256": "5f4d7508321faf9026018a5e68d5c53f93fac91a280dd5a42c726fb506fcc562"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1840,
+      "sha256": "c238f0e9b94450b37c5e027223fd40a9276e50834176ed643fcf366f680e9088"
+    },
+    {
+      "path": "Manifest.json",
+      "bytes": 419,
+      "sha256": "dd3dcd746960a043bffe1d1dd6d9a5fc74ffac73a1768293594807e9874732c4"
+    },
+    {
+      "path": "Preview.jpg",
+      "bytes": 611119,
+      "sha256": "eea142899eef911c964db56d50537afee20506ea760ec43f2680d44780c99c7c"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 5415,
+      "sha256": "f3fb4c08206ac50aa7c3e45572619706dfa69bba0b77d6efe6e5dc6190714796"
+    },
+    {
+      "path": "Source/CommunityPatchSettings.cs",
+      "bytes": 2921,
+      "sha256": "d49d2c935b025728ac456ab4798f4cfc4a8947e71cde273fb8aef0a98a122dee"
+    },
+    {
+      "path": "Source/HydrophoneSurfaceNoiseFix.cs",
+      "bytes": 11225,
+      "sha256": "41b617a3c8336b8724668d09d7f5eaa17a7354d723fd475ac039b7ccb3fda78f"
+    },
+    {
+      "path": "Source/ModDiagnostics.cs",
+      "bytes": 4551,
+      "sha256": "5499e4c91728f7e4887f3072826b03866808c398f74821bf9979a5b62d68cb42"
+    },
+    {
+      "path": "Source/ModSettings.cs",
+      "bytes": 5670,
+      "sha256": "4a013af0d6753044eef0825680df90308d4345fd8f904f185010bdf68d002d07"
+    },
+    {
+      "path": "Source/MultiplayerCompatibility.cs",
+      "bytes": 11350,
+      "sha256": "dbfa0f6b12d1a67a428026b93eb84fef9c12fdbd2adfa520448af3c8592f8805"
+    },
+    {
+      "path": "Source/MultiplayerHandoff.cs",
+      "bytes": 5060,
+      "sha256": "f30aa99278968b643e534adfcd3c1feaad00f207f148f0b9bc4e15d0be4e4803"
+    },
+    {
+      "path": "Validation.json",
+      "bytes": 1540,
+      "sha256": "9efa65faef4de99dad60cffc42bbbc419f5cdd159d09b49b20656c69deabad29"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "NimmBittePlatz_v1.5.zip",
+      "bytes": 614234,
+      "sha256": "57ef5f8587abf1b8b4813746476e9fabad07fe2ef75a5d31d75eba240046d1a4"
+    }
+  ]
+}

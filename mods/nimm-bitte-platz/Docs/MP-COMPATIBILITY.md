@@ -2,7 +2,7 @@
 
 Policy: standby for the entire game process, not a persisted launcher change.
 MP 2.0's own hydrophone setting remains authoritative, including when off.
-The main-menu notice appears once per launch and waits for other native dialogs.
+The main-menu notice appears once per launch after the Multiplayer menu is ready, and waits for other native dialogs. If the menu layout is unknown, the notice is skipped and the handoff remains active.
 NBP's user preference is retained for the next launch without MP.
 
 Detection reads enabled ModManager.LoadedMods entries, then verifies the exact
@@ -20,8 +20,7 @@ A distinct standalone Harmony owner protects MP's legacy patch owner.
 No MP source or assets are redistributed in this package.
 
 If a later MP build changes the handoff contract, NBP stays inactive, logs the
-error and explains in the notice that the standalone launcher copy must be
-disabled manually for MP to manage the fix normally.
+error. If the bundled fix fails to start, disable the standalone copy in the launcher and restart so Multiplayer can manage the fix normally.
 
 Dependencies: MP's supplied package does not bundle DECAFBAD's GHG 360. NBP's
 wash correction has no code dependency on it; keep the companion separately

@@ -16,16 +16,11 @@ namespace UBOAT.Mods.HydrophoneSurfaceNoiseFix
         private static bool complete, failed;
         private const BindingFlags Static = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static;
 
-        internal static string Notice
+        internal static string NoticeFor(string version)
         {
-            get
-            {
-                if (failed) return "The automatic handoff could not be completed. Disable standalone NBP in the launcher "
-                    + "and restart UBOAT to let MP manage the fix.";
-                if (complete && !(bool)running.GetValue(null, null))
-                    return "MP's built-in fix is currently off. You can enable it in Multiplayer's settings; restart to apply.";
-                return "Use Multiplayer's settings to control its built-in fix; restart to apply changes.";
-            }
+            if (failed || !complete) return "The handoff could not be verified. Check the Multiplayer Built-In Mods menu.";
+            return ModInfo.Name + " is now included in Multiplayer Version " + version
+                + " and can be toggled on or off in the Multiplayer Built-In Mods menu. Enjoy!";
         }
 
         internal static void Bind(Assembly assembly)
