@@ -38,6 +38,11 @@ elapsed real seconds. `START` identifies version `1.4.3-test` and build `2026120
 succeeds. A failed installation attempts to roll back this mod's Harmony patches
 and reports whether that rollback succeeded; it never prints `READY`.
 
+`AUTO-DISABLED` identifies the detected MP version and confirms the launcher
+selection is unchanged. `HANDOFF` reports MP ownership and whether its native
+fix is running; `NOTICE` records the one-time main-menu message. While yielding,
+NBP has no correction hooks and its menu cannot reactivate them.
+
 `STATION-START` and `STATION-STOP` record station sessions. `ERROR` includes the
 first full exception for an area/type; subsequent repeats are counted. A failing
 station stops further correction attempts until a new station session begins.
@@ -47,7 +52,8 @@ destruction. Shutdown releases an owned override where possible and clears the
 station references even if restoration throws. A crash or forced termination can
 prevent `STOP`; its absence alone does not prove a mod failure.
 
-There is no diagnostics `Update()` callback, file polling or scene-wide search
+A throttled native MainMenu.Update postfix handles the MP notice. There is no
+diagnostics `Update()` callback, file polling or scene-wide search
 on each frame. The existing station UpdateController hook still checks ownership
 while the station is active. Trace samples are throttled and constructed only
 when due. The mod writes settings only at initial creation or a changed menu

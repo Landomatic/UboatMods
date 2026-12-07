@@ -2,10 +2,10 @@
   "version": "1.4.3-test",
   "build": "20261206.1",
   "target_game": "UBOAT 2026.1",
-  "status": "Test build; validation in progress",
+  "status": "Offline checks passed; ready for in-game testing",
   "validation": {
-    "stub_reference_compile": "pending CI",
-    "offline_behavior_tests": "pending CI",
+    "stub_reference_compile": "passed: GitHub Actions, C# 5 / .NET 8 test doubles, warnings treated as errors",
+    "offline_behavior_tests": "passed: 43 scenarios, 124 assertions",
     "real_game_reference_compile": "not-run; complete Unity/Harmony reference set unavailable",
     "in_game": "not-run"
   },
@@ -26,5 +26,15 @@
     "Source/ModSettings.cs": "4a013af0d6753044eef0825680df90308d4345fd8f904f185010bdf68d002d07",
     "Source/MultiplayerCompatibility.cs": "427a01fed0f5ae2d3dbe66863c7e5e3c8bea077881e7b65f97ad52798cb1ee84",
     "Source/MultiplayerHandoff.cs": "70c0607e71c753b24ce41fa9736914b2c6aa9262a5fe71b171cff61990c554fa"
+  },
+  "evidence": {
+    "source_commit": "779fcb103fd385dabfda55c6e7a93f7143a88da0",
+    "ci_run": "https://github.com/Landomatic/UboatMods/actions/runs/47722599183",
+    "ci_job_id": 146313467937,
+    "note": "Player source hashes correspond to the passing CI run; subsequent changes are documentation and validation records."
+  },
+  "reference_sha256": {
+    "com.uboat.game.dll": "b1dcee2c63f6d33464c33d6dcce1dcc33acaf8a4da04ef7a2cd9d2fd4890f16f",
+    "MP 2.0.zip": "b0e2da25e6f03bb1080e9abdc2e0e4339a0774a8da6fb42b977084cdbadf50f9"
   }
 }
