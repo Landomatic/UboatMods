@@ -1,7 +1,7 @@
 {
   "name": "Nimm Bitte Platz: Hydrophone Fix",
-  "version": "1.4.2",
-  "description": "Corrects lingering exterior wash in the submerged hydrophone view. Includes optional Dusty correction and diagnostics controls. By Landomatic.",
+  "version": "1.4.3-test",
+  "description": "Corrects lingering exterior wash at the submerged hydrophone. Automatically yields to Uboats: Coop Multiplayer 2.0 with a main-menu notice. By Landomatic.",
   "author": "Landomatic",
   "supportedGameVersions": [
     "2026.1"

@@ -14,7 +14,7 @@ namespace UnityEngine
         public static T FindObjectOfType<T>() where T : class { FindCalls++; return null; }
         public static void DontDestroyOnLoad(Object value) { }
     }
-    public class MonoBehaviour : Object { }
+    public class MonoBehaviour : Object { public bool isActiveAndEnabled = true; }
     public class GameObject : Object
     {
         public static int Created;
@@ -39,13 +39,27 @@ namespace HarmonyLib
 {
     [AttributeUsage(AttributeTargets.Class)]
     public sealed class HarmonyPatch : Attribute { public HarmonyPatch(Type type, string method) { } }
+    public sealed class HarmonyMethod
+    { public HarmonyMethod(Type type, string method) { } }
+    public static class AccessTools
+    {
+        public static MethodInfo Method(Type type, string name)
+        { return type.GetMethod(name, BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public); }
+    }
     public sealed class Harmony
     {
         public static bool ThrowPatch;
         public static bool ThrowRollback;
         public static int PatchCalls;
+        public static int MenuPatchCalls;
+        public static readonly List<string> Rollbacks = new List<string>();
         public static string RolledBackId = "";
         public Harmony(string id) { }
+        public void Patch(MethodInfo target, HarmonyMethod prefix = null, HarmonyMethod postfix = null)
+        {
+            if (target == null) throw new MissingMethodException();
+            MenuPatchCalls++;
+        }
         public void PatchAll(Assembly assembly)
         {
             PatchCalls++;
@@ -54,9 +68,47 @@ namespace HarmonyLib
         public void UnpatchAll(string id)
         {
             RolledBackId = id;
+            Rollbacks.Add(id);
             if (ThrowRollback) throw new InvalidOperationException("simulated rollback failure");
         }
     }
+}
+namespace DWS.Common.InjectionFramework
+{
+    [AttributeUsage(AttributeTargets.Field)] public sealed class InjectAttribute : Attribute { }
+}
+namespace UBOAT.Game.Core.Mods
+{
+    public class Mod { public Assembly Assembly; public string Id = "test"; }
+    public interface IModManager { Mod[] LoadedMods { get; } }
+    public class ModManager : IModManager
+    {
+        public Mod[] Mods = new Mod[0];
+        public int Reads;
+        public Mod[] LoadedMods { get { Reads++; return Mods; } }
+        public event Action<Mod> AssemblyLoaded;
+        public void Notify(Mod mod) { if (AssemblyLoaded != null) AssemblyLoaded(mod); }
+    }
+}
+namespace UBOAT.Game.UI
+{
+    public class ConfirmationPopupUI
+    {
+        public bool IsOpen;
+        public bool ThrowOpen;
+        public int OpenCalls;
+        public string Title, Description;
+        public bool ShowCancel;
+        public void Open(string title, string description, bool showCancel)
+        {
+            if (ThrowOpen) throw new InvalidOperationException("simulated popup failure");
+            OpenCalls++; Title = title; Description = description; ShowCancel = showCancel; IsOpen = true;
+        }
+    }
+}
+namespace UBOAT.Game.UI.MainMenu
+{
+    public class MainMenu : UnityEngine.MonoBehaviour { public void Update() { } }
 }
 namespace UBOAT.Game { public interface IUserMod { void OnLoaded(); } }
 namespace UBOAT.Game.Core.Serialization
@@ -108,3 +160,4 @@ namespace UBOAT.Game.Scene.Camera.ExternalControllers
 {
     public class HydrophoneController { public UBOAT.Game.Scene.Entities.ListeningRoom ListeningRoom; }
 }
+

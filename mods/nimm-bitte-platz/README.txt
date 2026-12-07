@@ -1,15 +1,38 @@
-Nimm Bitte Platz: Hydrophone Fix -- 1.4.2
-Author: Landomatic | Build: 20261024.3 | Target: UBOAT 2026.1
+Nimm Bitte Platz: Hydrophone Fix -- 1.4.3-test
+Author: Landomatic | Build: 20261206.1 | Target: UBOAT 2026.1
 
 Corrects exterior surface wash that can persist in the submerged hydrophone
 view after returning from another camera view. The existing station, audio
 ownership and submerged guards remain in place. Only the audio listener's
 inside-boat flag is written; the game calculates normal depth-dependent sound.
 
-This update adds optional Dusty menu controls, keeps lifecycle diagnostics,
-and removes an unused diagnostics Update callback. It does not change detection
-ranges, contacts, crew controls, camera position or FOV. It does not target the
-separate multiplayer FPP vibration or brief view-change crackle.
+This test update adds automatic handoff to Uboats: Coop Multiplayer 2.0 and a
+one-time native main-menu notice. It preserves the standalone audio correction
+and existing settings when Multiplayer is absent.
+
+Multiplayer 2.0
+---------------
+Leave NBP enabled in the launcher if you also use it without MP. When MP 2.0 is
+loaded, NBP skips its own correction patches for that launch and lets MP's
+embedded fix take over. The main-menu notice explains this. NBP does not edit
+modlist.txt, its launcher selection, or either mod's saved preferences.
+
+MP 2.0 normally prefers a separately enabled NBP copy. The handoff resolves that
+OWN COPY state so both copies do not switch themselves off. It starts only MP's
+embedded hydrophone loader if MP's preference requests it, and keeps MP's own
+Settings > Mods toggle editable. That setting requires a restart. If MP's fix
+is off, standalone NBP remains inactive too. Reconnecting or resetting NBP's
+settings cannot undo the handoff during this game process.
+
+Disable MP and fully restart UBOAT to resume standalone NBP automatically,
+using its existing correction preference. MP versions before 2.0 do not trigger
+this version-gated handoff. A subscription alone does not count as a loaded mod.
+
+GHG 360 (DECAFBAD) is a separate companion for full rotation and brush-noise
+removal. NBP's wash correction has no code dependency on it. The supplied MP
+2.0 package includes NBP's wash correction, not GHG 360; retain that separate
+mod if you want its features. This update does not bundle or modify GHG 360.
+https://steamcommunity.com/sharedfiles/filedetails/?id=3279193533
 
 Install or update
 -----------------
@@ -32,7 +55,8 @@ Open Dusty's settings panel, select Other Mods, then Nimm Bitte Platz.
 
 The launcher controls whether the mod loads. If it is disabled there, Dusty
 cannot load or activate it. When loaded, the correction toggle defaults to On
-and its saved preference is respected.
+and its saved preference is respected. While yielding to MP, the correction
+row displays Off and explains the handoff; it cannot reactivate standalone NBP.
 
 Changes apply live and save when changed. The correction toggle is the setting
 row; Dusty's provider heading may say "always on" because the settings provider
@@ -51,17 +75,15 @@ values; use the menu to change them. See Docs/DIAGNOSTICS.md for full details.
 
 Versioning and verification
 --------------------------
-Versions use major.minor.patch. 1.4.2 restores the correction toggle after the
-1.4.1 revision. The earlier development build was 1.3.2-beta-DIAG1, following
-Workshop version 1.3.1. Diagnostics are a setting, not a DIAG
-version suffix. The independent build ID identifies the exact source build.
-Look for [HydrophoneSurfaceNoiseFix][START] version=1.4.2 build=20261024.3 and a
-subsequent [READY]. START by itself does not prove successful patch installation.
+This is 1.4.3-test, build 20261206.1. Look for the matching START marker and
+then READY for standalone operation, or AUTO-DISABLED and HANDOFF with MP.
+The main-menu message also logs NOTICE. START alone does not prove successful
+installation. This package remains a test build pending in-game confirmation.
 
 The original repair was reported clean on VIIB with starter GHG. This package
 still needs compilation by UBOAT and in-game menu/audio confirmation before
-Workshop upload. Other hulls, equipment and multiplayer combinations have not
-been comprehensively validated. See Validation.json and Docs/PUBLISHING.md.
+Workshop upload. Other hulls and equipment have not been comprehensively validated. MP handoff,
+menu rendering and actual audio still require an in-game check. See Validation.json and Docs/PUBLISHING.md.
 HISTORY/README-1.3.1-beta.txt preserves the earlier testing notes.
 
 Credits and source

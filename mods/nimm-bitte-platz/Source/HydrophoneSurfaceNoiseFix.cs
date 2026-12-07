@@ -15,37 +15,72 @@ namespace UBOAT.Mods.HydrophoneSurfaceNoiseFix
 {
     internal static class ModInfo
     {
-        internal const string Version = "1.4.2";
-        internal const string Build = "20261024.3";
+        internal const string Version = "1.4.3-test";
+        internal const string Build = "20261206.1";
     }
 
     [NonSerializedInGameState]
     public class HydrophoneSurfaceNoiseFixLoader : IUserMod
     {
         private static bool patched;
+        private static bool loaded;
+        private static Harmony stationHarmony;
+        private static Harmony menuHarmony;
+        // MP's embedded 1.3.1 copy retains the old ID. Never unpatch that owner.
+        internal const string HarmonyId = "Landomatic.NimmBittePlatz.Standalone";
 
         public void OnLoaded()
         {
-            if (patched) return;
+            if (loaded) return;
             ModDiagnostics.Begin();
-            Harmony harmony = new Harmony("Landomatic.HydrophoneSurfaceNoiseFix");
+            stationHarmony = new Harmony(HarmonyId);
+            menuHarmony = new Harmony(HarmonyId + ".Notice");
             try
             {
-                harmony.PatchAll(typeof(HydrophoneSurfaceNoiseFixLoader).Assembly);
-                ModDiagnostics.Shutdown = HydrophoneFixState.Shutdown;
-                patched = true;
-                ModDiagnostics.Event("READY", "version=" + ModInfo.Version + " build=" + ModInfo.Build
-                    + " stationHooks=3 correctionEnabled=" + ModSettings.Enabled);
+                MultiplayerCompatibility.Initialize();
+                menuHarmony.Patch(AccessTools.Method(typeof(UBOAT.Game.UI.MainMenu.MainMenu), "Update"),
+                    postfix: new HarmonyMethod(typeof(MultiplayerCompatibility), "MenuUpdated"));
+                ModDiagnostics.Shutdown = Shutdown;
+                MultiplayerCompatibility.CheckForChanges();
+                if (!MultiplayerCompatibility.IsYielding)
+                {
+                    stationHarmony.PatchAll(typeof(HydrophoneSurfaceNoiseFixLoader).Assembly);
+                    patched = true;
+                    ModDiagnostics.Event("READY", "version=" + ModInfo.Version + " build=" + ModInfo.Build
+                        + " stationHooks=3 correctionEnabled=" + ModSettings.Enabled);
+                }
+                loaded = true;
             }
             catch (Exception ex)
             {
                 patched = false;
                 bool rolledBack = false;
-                try { harmony.UnpatchAll("Landomatic.HydrophoneSurfaceNoiseFix"); rolledBack = true; }
+                try
+                {
+                    stationHarmony.UnpatchAll(HarmonyId);
+                    menuHarmony.UnpatchAll(HarmonyId + ".Notice");
+                    rolledBack = true;
+                }
                 catch (Exception rollback) { ModDiagnostics.Error("installation-rollback", rollback); }
+                MultiplayerCompatibility.Shutdown();
                 ModDiagnostics.Error("installation", ex);
                 ModDiagnostics.Event("FAILED", "stationPatchRollback=" + rolledBack);
             }
+        }
+
+        internal static void YieldToMultiplayer()
+        {
+            HydrophoneFixState.Shutdown();
+            if (!patched) return;
+            // Remove only NBP's station patches. MP's patches and the notice stay intact.
+            stationHarmony.UnpatchAll(HarmonyId);
+            patched = false;
+        }
+
+        private static void Shutdown()
+        {
+            MultiplayerCompatibility.Shutdown();
+            HydrophoneFixState.Shutdown();
         }
     }
 
@@ -63,6 +98,8 @@ namespace UBOAT.Mods.HydrophoneSurfaceNoiseFix
 
         internal static void Start(HydrophoneController instance, object[] args)
         {
+            MultiplayerCompatibility.CheckForChanges();
+            if (MultiplayerCompatibility.IsYielding) return;
             try
             {
                 // A repeated start must not carry a previous override into a new session.
@@ -88,6 +125,8 @@ namespace UBOAT.Mods.HydrophoneSurfaceNoiseFix
 
         internal static void Maintain(HydrophoneController instance)
         {
+            MultiplayerCompatibility.CheckForChanges();
+            if (MultiplayerCompatibility.IsYielding) return;
             if (!active || failed || !object.ReferenceEquals(instance, controller)) return;
             try
             {
@@ -181,7 +220,7 @@ namespace UBOAT.Mods.HydrophoneSurfaceNoiseFix
 
         internal static void SettingsChanged()
         {
-            if (ModSettings.Enabled) return;
+            if (ModSettings.Enabled && !MultiplayerCompatibility.IsYielding) return;
             try { ReleaseOverride("disabled in settings"); }
             catch (Exception ex) { Fail(ex); }
         }
