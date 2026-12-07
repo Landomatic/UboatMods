@@ -1,5 +1,5 @@
 [h1]Nimm Bitte Platz: Hydrophone Fix[/h1]
-By Landomatic | Version 1.4.2
+By Landomatic | Version 1.4.3-test
 
 Corrects exterior surface wash that can linger after returning to the submerged
 hydrophone station. So you can stay seated and keep listening.
@@ -7,6 +7,17 @@ hydrophone station. So you can stay seated and keep listening.
 The correction applies only while the submerged hydrophone station owns the
 audio listener. It releases its override on station exit, surfacing or loss of
 ownership. Detection ranges, contacts, crew controls and camera FOV are unchanged.
+
+[h2]Multiplayer 2.0[/h2]
+MP 2.0 includes the hydrophone wash fix. NBP now yields automatically for that
+game launch and shows a one-time main-menu notice. Control the embedded fix
+under MP's Settings > Mods; restart to apply. Turning it off there keeps NBP off
+too. Your launcher selection and preferences stay unchanged. Disable MP and
+restart UBOAT to resume standalone NBP. Older MP versions do not trigger this.
+
+GHG 360 remains a separate companion for full rotation and brush-noise removal;
+it is not included in the supplied MP 2.0 package. Keep it if you want those features.
+https://steamcommunity.com/sharedfiles/filedetails/?id=3279193533
 
 [h2]Settings[/h2]
 With Dusty's Community Patch installed, open Other Mods → Nimm Bitte Platz for:

@@ -1,3 +1,12 @@
+## 1.4.3-test — 2026-12-06
+
+- Automatically yield to the loaded Uboats: Coop Multiplayer 2.0 integration for this launch, preserving launcher selection and saved preferences.
+- Resolve MP's OWN COPY exclusion so the embedded fix can take over in either load order, respecting its off setting and keeping its menu editable.
+- Show one native main-menu notice and clear AUTO-DISABLED/HANDOFF diagnostics.
+- Use a separate Harmony owner to avoid removing MP's embedded patches. Prevent NBP menu controls from reactivating it over MP.
+- GHG 360 remains a separate companion; its rotation/brush-noise features are not bundled in the supplied MP 2.0 package.
+- Test build: in-game compilation, menu and audio validation remain pending.
+
 # Changes
 
 ## 1.4.2 — build 20261024.3

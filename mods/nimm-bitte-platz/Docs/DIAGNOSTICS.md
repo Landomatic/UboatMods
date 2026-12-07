@@ -1,4 +1,4 @@
-# Settings and diagnostics — 1.4.2
+# Settings and diagnostics — 1.4.3-test
 
 With Dusty's Community Patch, open **Other Mods → Nimm Bitte Platz**. Changes to
 the correction, logging level and Trace interval apply immediately and persist.
@@ -7,7 +7,7 @@ load the mod before it can install its correction hooks. The menu changes a
 preference only; it cannot load a mod disabled in the launcher.
 
 Fresh configs and 1.4.1 configs without Enabled default to correction On. A saved
-Enabled/FixEnabled preference from 1.4.0 is honored again in 1.4.2. Turning the
+Enabled/FixEnabled preference from 1.4.0 is honored again in 1.4.3-test. Turning the
 correction off releases an owned audio override immediately; turning it on takes
 effect on the next healthy station update when the normal guards allow it.
 
@@ -33,10 +33,15 @@ mod. When using Dusty, change these settings through its menu so both copies sta
 in agreement. Unchanged setters do not rewrite the mod's file.
 
 The output log uses `[HydrophoneSurfaceNoiseFix][TAG]`, a UTC session ID and
-elapsed real seconds. `START` identifies version `1.4.2` and build `20261024.3`.
+elapsed real seconds. `START` identifies version `1.4.3-test` and build `20261206.1`.
 `CONFIG` reports effective settings. `READY` appears only after patch installation
 succeeds. A failed installation attempts to roll back this mod's Harmony patches
 and reports whether that rollback succeeded; it never prints `READY`.
+
+`AUTO-DISABLED` identifies the detected MP version and confirms the launcher
+selection is unchanged. `HANDOFF` reports MP ownership and whether its native
+fix is running; `NOTICE` records the one-time main-menu message. While yielding,
+NBP has no correction hooks and its menu cannot reactivate them.
 
 `STATION-START` and `STATION-STOP` record station sessions. `ERROR` includes the
 first full exception for an area/type; subsequent repeats are counted. A failing
@@ -47,7 +52,8 @@ destruction. Shutdown releases an owned override where possible and clears the
 station references even if restoration throws. A crash or forced termination can
 prevent `STOP`; its absence alone does not prove a mod failure.
 
-There is no diagnostics `Update()` callback, file polling or scene-wide search
+A throttled native MainMenu.Update postfix handles the MP notice. There is no
+diagnostics `Update()` callback, file polling or scene-wide search
 on each frame. The existing station UpdateController hook still checks ownership
 while the station is active. Trace samples are throttled and constructed only
 when due. The mod writes settings only at initial creation or a changed menu

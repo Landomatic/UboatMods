@@ -1,34 +1,30 @@
-# Publishing 1.4.2
+# Testing 1.4.3-test
 
-This package is prepared for validation and updating the existing Workshop item
-**3810668782**. It has not been uploaded to Steam. The stable version name is a
-numbering choice; see Validation.json for the actual test status.
+Use the existing Workshop item **3810668782** after testing. This package has
+not been published to Steam. Preserve its author, license and preview.
 
-1. Fully quit UBOAT. Back up the active folder outside the mod directories.
-   Replace the whole local folder with `nimm-bitte-platz-hydrophone-fix` from
-   `NimmBittePlatz_v1.4.2.zip`; enable only that copy and allow Reflection/IO.
-2. Launch UBOAT and confirm `START` has `version=1.4.2 build=20261024.3`, followed
-   by `READY`. Check for compilation or installation errors in the same log.
-3. With Dusty enabled, open **Other Mods → Nimm Bitte Platz**. Confirm the three
-   settings appear. At the submerged hydrophone, turn the correction off/on;
-   check immediate release and correction on the next station update. Switch to
-   Trace, then back to Info. Confirm Trace output stops. Restart and verify the
-   saved values, then Reset to defaults and confirm on/Info/two seconds.
-4. Recheck submerged station entry; map/section/orbit and officer-selection
-   returns; captain FPP return; ascent/surface; station exit and re-entry. Check
-   sound as well as the log. Test without Dusty enabled to confirm standalone
-   config operation. Include a host/client multiplayer pass for that setup;
-   this package has no multiplayer-specific code changes.
-5. Check launcher precedence: fully quit, disable this mod in the launcher, then
-   restart. The correction must not load or be activated by Dusty. Re-enable it
-   in the launcher and restart before continuing.
-6. Quit normally and confirm one `STOP`. Keep the output log for this build.
-   Record the game, hull, equipment and Dusty version tested. Other hulls and
-   equipment remain unverified until tested.
-7. Update the existing Workshop item using this mod folder. Use the text in
-   Workshop-Description.txt and Workshop-ChangeNotes.txt as the publishing copy.
-   Keep the existing Workshop ID, preview, author credit and license.
+1. Fully quit UBOAT. Replace the local mod folder with this package and enable
+   only one NBP copy. Allow Reflection and IO as before.
+2. Enable MP 2.0 and NBP. Start the game. Expect one native main-menu notice;
+   logs should show NBP 1.4.3-test build 20261206.1, AUTO-DISABLED and HANDOFF.
+   Check for compiler or installation errors. The launcher selections stay on.
+3. In MP Settings > Mods, NBP should show MP's on/off setting, not OWN COPY.
+   With the MP fix on, enter the submerged hydrophone and return from map,
+   section, orbit and officer selection. Check the audio on host and joiner.
+4. Repeat with the NBP/MP launcher order reversed. Both orders must leave the
+   embedded fix available. Reopen the main menu: the notice must not repeat.
+5. Turn the MP hydrophone fix off, restart and repeat. The notice should say
+   MP's fix is off. Standalone NBP must remain inactive. Re-enable MP's setting
+   and restart to restore its built-in fix.
+6. Fully quit, disable MP only, and restart with NBP still selected. Expect
+   READY and no MP notice. Confirm standalone correction works, its previous
+   preference is retained, and Dusty's controls still apply normally.
+7. Check a genuine older MP build if available: versions before 2.0 should not
+   trigger this handoff. Do not simulate this by changing a version constant.
 
-No personal AppData config is bundled. A pre-existing DIAG config set to Trace
-continues to request Trace until changed. Use Info for the normal publishing
-smoke test; changing your config does not change subscribers' preferences.
+GHG 360 is independent: keep that companion installed for its rotation and
+brush-noise changes. NBP's wash repair does not require its code. The supplied
+MP 2.0 source includes the wash repair but not GHG 360.
+
+Validation.json distinguishes offline checks from game testing. Keep logs for
+both launcher orders and record actual game/MP versions and hydrophone equipment.

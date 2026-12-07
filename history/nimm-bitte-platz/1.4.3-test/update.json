@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "project": "nimm-bitte-platz",
+  "version": "1.4.3-test",
+  "prepared_at_utc": "2026-12-07T00:30:55.670840+00:00",
+  "changes": [
+    "Yield to enabled Uboats: Coop Multiplayer 2.0 for this launch; preserve launcher selection and saved preferences.",
+    "Resolve MP separate-copy exclusion in either load order while respecting its native hydrophone preference and protecting its patches.",
+    "Show one native main-menu notice and prevent standalone settings from overriding the handoff.",
+    "Document GHG 360 as a separate companion."
+  ],
+  "validation": {
+    "compile": "not-run",
+    "offline": "passed",
+    "in_game": "not-run",
+    "notes": [
+      "Real game-reference compilation not run: complete Unity/Harmony reference set unavailable.",
+      "GitHub Actions run 47722599183 job 146313467937 compiled the source as C# 5 against explicit test doubles with warnings treated as errors: 43 scenarios and 124 assertions passed.",
+      "Native game API metadata and supplied MP 2.0.0 protocol 74 source checked.",
+      "Preview and existing LICENSE preserved byte-for-byte; original Workshop ID retained.",
+      "ZIP CRC and source inventory checked; package excludes game assemblies, upstream MP source, test doubles and personal configs."
+    ]
+  },
+  "known_issues": [
+    "In-game compilation, native main-menu UI, MP menu state and hydrophone audio require testing in both launcher orders.",
+    "The MP setting requires a restart. Future changes to its internal handoff contract trigger a logged error and manual-disable notice."
+  ],
+  "files": [
+    {
+      "path": "mods/nimm-bitte-platz/CHANGELOG.md",
+      "bytes": 3389,
+      "sha256": "a20a1c85fb77ce49ed7624a56d2fb2ea89540c2fdb5746070e9352bbce9ce290"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Docs/DIAGNOSTICS.md",
+      "bytes": 3993,
+      "sha256": "2a1c4005b52d35c38dedbcf5d5f1c5e57986e19f33fa941b9aac0bb2d8c2c9ff"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Docs/Diagnostics.example.txt",
+      "bytes": 181,
+      "sha256": "79e48fd3c3152e86e16074efd5b2f9a161caeedc49d13614deb921973111b45b"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Docs/GITHUB_LAYOUT.md",
+      "bytes": 1253,
+      "sha256": "1e8d3ef424d4a480e3fc3e1bfdd77a1e4538b84b1a6910db8017ad7a26d18e64"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Docs/MP-COMPATIBILITY.md",
+      "bytes": 1965,
+      "sha256": "68a0791820a79682a6184f6a4d8801a40335524cf7b851b04aa99fbb35b07bb3"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Docs/PUBLISHING.md",
+      "bytes": 1882,
+      "sha256": "7854d1231b9ba052eee5ff1aeb2e077f6c2d9dda2cb8dcd05954ad13fdc628d9"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Docs/Workshop-ChangeNotes.txt",
+      "bytes": 676,
+      "sha256": "dc210771a1665265cab1001d9ff625be3d25b389ef12582f1c367504b2cf1d10"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Docs/Workshop-Description.txt",
+      "bytes": 2612,
+      "sha256": "290299b39f7eb8078d481b3237f540bb1d47b5d37687a9f59225b949270ecbfa"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/HISTORY/README-1.3.1-beta.txt",
+      "bytes": 3465,
+      "sha256": "f9ba679525f11089388809095e7d598c79682ccd67a82d3228e512b95fc48e16"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/LICENSE",
+      "bytes": 1840,
+      "sha256": "c238f0e9b94450b37c5e027223fd40a9276e50834176ed643fcf366f680e9088"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Manifest.json",
+      "bytes": 426,
+      "sha256": "12427afa2acfd585c83b72fc825c05798061fd240b29689bdf374d4a584051b7"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Preview.jpg",
+      "bytes": 581828,
+      "sha256": "abc2c9b36b8ab011549a9fde4fe7409dcb48e58a90f47af84c3ba905b30e3dfa"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/README.txt",
+      "bytes": 5470,
+      "sha256": "b22ae2f2e3ea0706498d30572fc1a252381207e04f299087987bd1bd7c7c1788"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Source/CommunityPatchSettings.cs",
+      "bytes": 2938,
+      "sha256": "a951d14370c685d48e5f531c5e12b405ae6be14d6776f4f4619e5aa13af91a7e"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Source/HydrophoneSurfaceNoiseFix.cs",
+      "bytes": 11084,
+      "sha256": "6ef8e43336984207135b71489ad0fd603f34dbecc8a3fc9255a7626624832f53"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Source/ModDiagnostics.cs",
+      "bytes": 4551,
+      "sha256": "5499e4c91728f7e4887f3072826b03866808c398f74821bf9979a5b62d68cb42"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Source/ModSettings.cs",
+      "bytes": 5670,
+      "sha256": "4a013af0d6753044eef0825680df90308d4345fd8f904f185010bdf68d002d07"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Source/MultiplayerCompatibility.cs",
+      "bytes": 6630,
+      "sha256": "427a01fed0f5ae2d3dbe66863c7e5e3c8bea077881e7b65f97ad52798cb1ee84"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Source/MultiplayerHandoff.cs",
+      "bytes": 5275,
+      "sha256": "70c0607e71c753b24ce41fa9736914b2c6aa9262a5fe71b171cff61990c554fa"
+    },
+    {
+      "path": "mods/nimm-bitte-platz/Validation.json",
+      "bytes": 2392,
+      "sha256": "115051dd49c08a2c32f680d20f444df11f61c305621ad870052faa49d09355c0"
+    },
+    {
+      "path": "tests/nimm-bitte-platz/GameStubs.cs",
+      "bytes": 6054,
+      "sha256": "addd1d287009b7ac956bd6d6cc1141cee5580ee3dd94d9cce3bae9858c3440a8"
+    },
+    {
+      "path": "tests/nimm-bitte-platz/NimmBittePlatz.OfflineTests.csproj",
+      "bytes": 464,
+      "sha256": "9513d80bb5bca7560536ae3cf661fd39ae2b6d6fb3a3c44c70f4895173786ee2"
+    },
+    {
+      "path": "tests/nimm-bitte-platz/Program.cs",
+      "bytes": 36713,
+      "sha256": "b022a87fb84aa0deeef97e0624ae2117f027e0d4cc2166986fcd488d60f0dd31"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "NimmBittePlatz_v1.4.3-test.zip",
+      "bytes": 598708,
+      "sha256": "47d7ac5089014e37c04c1993093081fea643cc4f00e2dc46d2b84f865ec2b1af"
+    }
+  ]
+}

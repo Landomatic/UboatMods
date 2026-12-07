@@ -9,7 +9,7 @@ Repository: https://github.com/Landomatic/UboatMods
 | `packages/nimm-bitte-platz/<version>/` | Archived player ZIP |
 | `tests/nimm-bitte-platz/` | Offline tests using explicit game/Unity/Harmony test doubles |
 
-UBOAT compiles the four `.cs` files under the installed mod's `Source/` folder.
+UBOAT compiles the six `.cs` files under the installed mod's `Source/` folder.
 Tests and test doubles stay outside the player ZIP. They do not establish
 compatibility with real game assemblies or prove in-game behavior.
 
