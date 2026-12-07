@@ -1,5 +1,5 @@
 [h1]Nimm Bitte Platz: Hydrophone Fix[/h1]
-By Landomatic | Version 1.4.3-test
+By Landomatic | Version 1.5
 
 Corrects exterior surface wash that can linger after returning to the submerged
 hydrophone station. So you can stay seated and keep listening.
@@ -20,7 +20,7 @@ it is not included in the supplied MP 2.0 package. Keep it if you want those fea
 https://steamcommunity.com/sharedfiles/filedetails/?id=3279193533
 
 [h2]Settings[/h2]
-With Dusty's Community Patch installed, open Other Mods → Nimm Bitte Platz for:
+With Dusty's Community Patch installed, open Other Mods → Nimm Bitte Platz: Hydrophone Fix for:
 [list]
 [*]Hydrophone correction on/off
 [*]Info, Debug or Trace logging

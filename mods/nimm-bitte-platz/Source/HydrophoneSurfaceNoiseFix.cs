@@ -15,8 +15,9 @@ namespace UBOAT.Mods.HydrophoneSurfaceNoiseFix
 {
     internal static class ModInfo
     {
-        internal const string Version = "1.4.3-test";
-        internal const string Build = "20261206.1";
+        internal const string Version = "1.5";
+        internal const string Build = "20261206.5";
+        internal const string Name = "Nimm Bitte Platz: Hydrophone Fix";
     }
 
     [NonSerializedInGameState]
@@ -40,6 +41,7 @@ namespace UBOAT.Mods.HydrophoneSurfaceNoiseFix
                 MultiplayerCompatibility.Initialize();
                 menuHarmony.Patch(AccessTools.Method(typeof(UBOAT.Game.UI.MainMenu.MainMenu), "Update"),
                     postfix: new HarmonyMethod(typeof(MultiplayerCompatibility), "MenuUpdated"));
+                MultiplayerCompatibility.InstallNoticeLayout(menuHarmony);
                 ModDiagnostics.Shutdown = Shutdown;
                 MultiplayerCompatibility.CheckForChanges();
                 if (!MultiplayerCompatibility.IsYielding)

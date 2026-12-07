@@ -53,10 +53,13 @@ internal static class Program
         Set(typeof(MultiplayerCompatibility), "yielding", false);
         Set(typeof(MultiplayerCompatibility), "noticeShown", false);
         Set(typeof(MultiplayerCompatibility), "noticeFailed", false);
+        Set(typeof(MultiplayerCompatibility), "multiplayerTabRow", null);
         Set(typeof(MultiplayerCompatibility), "version", null);
         Set(typeof(MultiplayerCompatibility), "nextMenuCheck", 0f);
         Set(typeof(MultiplayerCompatibility), "modManager", new ModManager());
         Set(typeof(MultiplayerCompatibility), "noticePopup", new ConfirmationPopupUI());
+        Set(typeof(MultiplayerCompatibility), "confirmButton", null);
+        Set(typeof(MultiplayerCompatibility), "movedButton", null);
         Set(typeof(MultiplayerHandoff), "separate", null);
         Set(typeof(MultiplayerHandoff), "running", null);
         Set(typeof(MultiplayerHandoff), "preference", null);
@@ -94,7 +97,7 @@ internal static class Program
         Application.persistentDataPath = Path.Combine(root, scenarios.ToString());
         Directory.CreateDirectory(Application.persistentDataPath);
     }
-    private static Assembly MpAssembly(string version, bool includeSession)
+    private static Assembly MpAssembly(string version, bool includeSession, bool includeMenu = true)
     {
         AssemblyBuilder assembly = AssemblyBuilder.DefineDynamicAssembly(
             new AssemblyName("MPFixture" + Guid.NewGuid().ToString("N")), AssemblyBuilderAccess.Run);
@@ -104,6 +107,12 @@ internal static class Program
             build.DefineField("Version", typeof(string), FieldAttributes.Public | FieldAttributes.Static | FieldAttributes.Literal).SetConstant(version);
         build.CreateType();
         if (includeSession) module.DefineType("PinguUboatMultiplayer.MpSession", TypeAttributes.Public).CreateType();
+        if (includeMenu)
+        {
+            TypeBuilder menu = module.DefineType("PinguUboatMultiplayer.MpMenuTab", TypeAttributes.Public);
+            menu.DefineField("_tabRow", typeof(GameObject), FieldAttributes.Static | FieldAttributes.Private);
+            menu.CreateType();
+        }
         TypeBuilder config = module.DefineType("PinguUboatMultiplayer.MpConfig", TypeAttributes.Public);
         config.DefineField("NativeHydrophoneFix", typeof(bool), FieldAttributes.Public | FieldAttributes.Static);
         Type configType = config.CreateType(); configType.GetField("NativeHydrophoneFix").SetValue(null, true);
@@ -134,8 +143,14 @@ internal static class Program
     private static int NativeCalls { get { return (int)Manager.Mods[0].Assembly.GetType("UBOAT.Mods.HydrophoneSurfaceNoiseFix.HydrophoneSurfaceNoiseFixLoader").GetField("Calls").GetValue(null); } }
     private static ModManager Manager { get { return (ModManager)Get(typeof(MultiplayerCompatibility), "modManager"); } }
     private static ConfirmationPopupUI Popup { get { return (ConfirmationPopupUI)Get(typeof(MultiplayerCompatibility), "noticePopup"); } }
-    private static void EnableMp(string version)
-    { Manager.Mods = new Mod[] { new Mod { Assembly = MpAssembly(version, true), Id = "3815285055" } }; }
+    private static void EnableMp(string version, bool includeMenu = true)
+    {
+        Manager.Mods = new Mod[] { new Mod { Assembly = MpAssembly(version, true, includeMenu), Id = "3815285055" } };
+        if (includeMenu) SetMpTabRow(new GameObject("TabRow"));
+        GameObject.Created = 0;
+    }
+    private static void SetMpTabRow(GameObject row)
+    { Set(Manager.Mods[0].Assembly.GetType("PinguUboatMultiplayer.MpMenuTab"), "_tabRow", row); }
     private static void Run(string name, Action test)
     {
         scenarios++;
@@ -213,7 +228,8 @@ internal static class Program
             {
                 Type provider = typeof(CommunityPatchSettings);
                 Check(provider.Name == "CommunityPatchSettings" && provider.IsPublic, "provider discoverable");
-                Check(CommunityPatchSettings.ModName == "Nimm Bitte Platz" && CommunityPatchSettings.Category == "Audio", "stable menu identity");
+                Check(CommunityPatchSettings.ModName == ModInfo.Name && CommunityPatchSettings.Category == "Audio", "full settings menu name");
+                Check((string)((object[])CommunityPatchSettings.GetSettings()[0])[2] == ModInfo.Name, "full correction switch label");
                 object[] rows = (object[])provider.GetMethod("GetSettings").Invoke(null, null);
                 Check(rows.Length == 3, "three setting rows");
                 HashSet<string> keys = new HashSet<string>();
@@ -382,7 +398,7 @@ internal static class Program
                 HydrophoneSurfaceNoiseFixLoader loader = new HydrophoneSurfaceNoiseFixLoader();
                 loader.OnLoaded(); loader.OnLoaded();
                 Check(MultiplayerCompatibility.IsYielding && Harmony.PatchCalls == 0, "station patches not installed");
-                Check(Harmony.MenuPatchCalls == 2 && GameObject.Created == 1, "one menu hook, handoff hook and lifecycle host");
+                Check(Harmony.MenuPatchCalls == 4 && GameObject.Created == 1, "menu, handoff and layout hooks installed once");
                 Check(Logged("[AUTO-DISABLED]") == 1 && Logged("[READY]") == 0, "one honest standby marker");
                 Check(ModSettings.Enabled && File.ReadAllText(ModSettings.ConfigPath) == saved, "user preference preserved");
                 Station s = new Station(); s.Start(); HydrophoneFixState.Maintain(s.Controller);
@@ -394,11 +410,38 @@ internal static class Program
                 EnableMp("2.0.0"); new HydrophoneSurfaceNoiseFixLoader().OnLoaded();
                 MultiplayerCompatibility.MenuUpdated(new MainMenu());
                 Check(Popup.OpenCalls == 1 && !Popup.ShowCancel, "one-button native notice");
-                Check(Popup.Description.Contains("2.0.0") && Popup.Description.Contains("inactive for this launch")
-                    && Popup.Description.Contains("preferences are unchanged"), "notice explains handoff and resuming");
+                Check(Popup.Title == ModInfo.Name, "notice uses the full mod name");
+                Check(Popup.Description == "Multiplayer Version 2.0.0 detected.\nThe installed mod, Nimm Bitte Platz: Hydrophone Fix, has been disabled for this game launch. Nimm Bitte Platz: Hydrophone Fix is now included in Multiplayer Version 2.0.0 and can be toggled on or off in the Multiplayer Built-In Mods menu. Enjoy!", "exact approved visible copy with detected version twice");
+                Check(Popup.ConfirmRect.anchoredPosition.y == -16f, "NBP notice lowers Confirm");
+                MultiplayerCompatibility.RestoreNoticeButton(new ConfirmationPopupUI());
+                Check(Popup.ConfirmRect.anchoredPosition.y == -16f, "another popup does not affect NBP's button");
+                MultiplayerCompatibility.RestoreNoticeButton(Popup);
+                Check(Popup.ConfirmRect.anchoredPosition.y == 0f, "shared popup button position is restored");
                 Popup.IsOpen = false; Time.unscaledTime = 1f;
                 MultiplayerCompatibility.MenuUpdated(new MainMenu());
                 Check(Popup.OpenCalls == 1 && Logged("[NOTICE]") == 1, "returning to menu cannot repeat notice");
+            });
+            Run("MP menu injection is never interrupted by the notice", delegate
+            {
+                EnableMp("2.0.1"); SetMpTabRow(null);
+                new HydrophoneSurfaceNoiseFixLoader().OnLoaded();
+                MainMenu menu = new MainMenu();
+                MultiplayerCompatibility.MenuUpdated(menu);
+                Check(Popup.OpenCalls == 0 && NativeCalls == 1, "handoff runs without opening an early dialog");
+                GameObject row = new GameObject("TabRow") { activeInHierarchy = false };
+                SetMpTabRow(row);
+                Time.unscaledTime = 10f; MultiplayerCompatibility.MenuUpdated(menu);
+                Check(Popup.OpenCalls == 0, "elapsed time and an inactive tab row are insufficient");
+                row.activeInHierarchy = true;
+                Time.unscaledTime = 11f; MultiplayerCompatibility.MenuUpdated(menu);
+                Check(Popup.OpenCalls == 1 && NativeCalls == 1, "notice opens after the active tab row, without repeating handoff");
+            });
+            Run("unknown MP menu layout skips the notice but keeps the handoff", delegate
+            {
+                EnableMp("2.1.0", false); new HydrophoneSurfaceNoiseFixLoader().OnLoaded();
+                Time.unscaledTime = 60f; MultiplayerCompatibility.MenuUpdated(new MainMenu());
+                Check(Popup.OpenCalls == 0 && Logged("[NOTICE-SKIPPED]") == 1, "unknown menu gets no intrusive popup");
+                Check(MultiplayerCompatibility.IsYielding && NativeCalls == 1, "MP keeps the hydrophone fix");
             });
             Run("MP notice waits for existing dialogs and visible menu", delegate
             {
@@ -500,7 +543,7 @@ internal static class Program
                 Manager.Mods[0].Assembly.GetType("PinguUboatMultiplayer.MpConfig").GetField("NativeHydrophoneFix").SetValue(null, false);
                 new HydrophoneSurfaceNoiseFixLoader().OnLoaded(); MultiplayerCompatibility.MenuUpdated(new MainMenu());
                 Check(NativeCalls == 0 && !NativeBool("HydrophoneFixOn") && !NativeBool("SeparateHydrophoneFix"), "does not force MP's preference on");
-                Check(Popup.Description.Contains("currently off"), "notice explains MP setting is off");
+                Check(Popup.Description.Contains("can be toggled on or off"), "notice points to the MP toggle without claiming the fix is on");
                 Check(!(bool)Manager.Mods[0].Assembly.GetType("PinguUboatMultiplayer.MpConfig").GetField("NativeHydrophoneFix").GetValue(null), "no MP setting writes");
             });
             Run("already active native MP correction is preserved", delegate

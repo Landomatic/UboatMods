@@ -1,40 +1,22 @@
 {
-  "version": "1.4.3-test",
-  "build": "20261206.1",
+  "version": "1.5",
+  "build": "20261206.5",
   "target_game": "UBOAT 2026.1",
-  "status": "Offline checks passed; ready for in-game testing",
+  "status": "First stable release",
   "validation": {
-    "stub_reference_compile": "passed: GitHub Actions, C# 5 / .NET 8 test doubles, warnings treated as errors",
-    "offline_behavior_tests": "passed: 43 scenarios, 124 assertions",
-    "real_game_reference_compile": "not-run; complete Unity/Harmony reference set unavailable",
-    "in_game": "not-run"
+    "archive_integrity": "passed; CRC, exact repository member bytes, Workshop identity, unchanged license and supplied artwork verified",
+    "offline_behavior_tests": "Same behavior as 1.4.7-test, which passed 45 scenarios and 134 assertions; v1.5 recheck via repository CI",
+    "real_game_reference_compile": "not run for this archive",
+    "in_game": "Previous test builds: clean submerged returns on Type VIIB with starter GHG; user reported popup overlap and Multiplayer menu issues resolved. The exact v1.5 ZIP has not been independently run here."
   },
-  "checks": [
-    "Native game DLL checked for ModManager.LoadedMods/AssemblyLoaded, Mod.Assembly/Id, MainMenu.Update and ConfirmationPopupUI.Open(string,string,bool)/IsOpen.",
-    "Supplied MP 2.0.0 protocol 74 source checked for actual build identifiers, separate-copy exclusion, embedded loader and MP menu setting.",
-    "Runtime-only handoff, distinct Harmony ownership and no modlist.txt or MP preference writes.",
-    "Workshop identity, original LICENSE and preview retained."
-  ],
-  "limitations": [
-    "Offline test doubles do not verify actual Harmony patching, Unity lifetime, native UI rendering or audio.",
-    "Both launcher orders, MP on/off preference and resuming after restart need in-game validation."
-  ],
   "sources": {
-    "Source/CommunityPatchSettings.cs": "a951d14370c685d48e5f531c5e12b405ae6be14d6776f4f4619e5aa13af91a7e",
-    "Source/HydrophoneSurfaceNoiseFix.cs": "6ef8e43336984207135b71489ad0fd603f34dbecc8a3fc9255a7626624832f53",
+    "Source/CommunityPatchSettings.cs": "d49d2c935b025728ac456ab4798f4cfc4a8947e71cde273fb8aef0a98a122dee",
+    "Source/HydrophoneSurfaceNoiseFix.cs": "41b617a3c8336b8724668d09d7f5eaa17a7354d723fd475ac039b7ccb3fda78f",
     "Source/ModDiagnostics.cs": "5499e4c91728f7e4887f3072826b03866808c398f74821bf9979a5b62d68cb42",
     "Source/ModSettings.cs": "4a013af0d6753044eef0825680df90308d4345fd8f904f185010bdf68d002d07",
-    "Source/MultiplayerCompatibility.cs": "427a01fed0f5ae2d3dbe66863c7e5e3c8bea077881e7b65f97ad52798cb1ee84",
-    "Source/MultiplayerHandoff.cs": "70c0607e71c753b24ce41fa9736914b2c6aa9262a5fe71b171cff61990c554fa"
+    "Source/MultiplayerCompatibility.cs": "dbfa0f6b12d1a67a428026b93eb84fef9c12fdbd2adfa520448af3c8592f8805",
+    "Source/MultiplayerHandoff.cs": "f30aa99278968b643e534adfcd3c1feaad00f207f148f0b9bc4e15d0be4e4803"
   },
-  "evidence": {
-    "source_commit": "779fcb103fd385dabfda55c6e7a93f7143a88da0",
-    "ci_run": "https://github.com/Landomatic/UboatMods/actions/runs/47722599183",
-    "ci_job_id": 146313467937,
-    "note": "Player source hashes correspond to the passing CI run; subsequent changes are documentation and validation records."
-  },
-  "reference_sha256": {
-    "com.uboat.game.dll": "b1dcee2c63f6d33464c33d6dcce1dcc33acaf8a4da04ef7a2cd9d2fd4890f16f",
-    "MP 2.0.zip": "b0e2da25e6f03bb1080e9abdc2e0e4339a0774a8da6fb42b977084cdbadf50f9"
-  }
+  "workshop_input_sha256": "e98087adbd9976be061f3874f905303ca70e1c00bbd69633bc67dd0ee39428b4",
+  "repository_package_sha256": "57ef5f8587abf1b8b4813746476e9fabad07fe2ef75a5d31d75eba240046d1a4"
 }

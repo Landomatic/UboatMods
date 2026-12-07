@@ -1,12 +1,6 @@
-1.4.3-test — Multiplayer 2.0 handoff test
+1.5 — First stable release
 
-NBP yields to the hydrophone fix embedded in Uboats: Coop Multiplayer 2.0.
-A native main-menu notice explains why NBP is inactive for this launch.
-The handoff handles MP's OWN COPY detection and respects its own fix toggle.
-Launcher selection and saved preferences are preserved. Disable MP and restart
-to resume standalone NBP. Its menu cannot override MP during the same launch.
-Separate patch ownership protects MP's embedded patches.
-GHG 360 remains a separate companion.
-
-In-game compilation, menu rendering, both load orders and audio confirmation
-remain pending. This is test copy for the existing Workshop item 3810668782.
+- The standalone fix yields to the built-in Multiplayer 2.0 fix for this launch.
+- The notice shows the full mod name and detected Multiplayer version.
+- The notice waits for the Multiplayer menu and gives Confirm room below the text.
+- Updated Workshop artwork.

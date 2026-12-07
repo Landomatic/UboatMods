@@ -10,13 +10,9 @@ Latest source/package archive: [0.1.22 Beta test player ZIP](packages/torpedo-ro
 
 ## Nimm Bitte Platz: Hydrophone Fix
 
-[1.4.2 source and instructions](mods/nimm-bitte-platz) · [Player ZIP](packages/nimm-bitte-platz/1.4.2/NimmBittePlatz_v1.4.2.zip)
+Latest stable release: [1.5 source and instructions](mods/nimm-bitte-platz) · [Install ZIP](packages/nimm-bitte-platz/1.5/NimmBittePlatz_v1.5.zip) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3810668782)
 
-The launcher controls whether the mod loads. While loaded, Dusty's Other Mods
-menu controls the hydrophone correction, logging level and Trace interval.
-Existing ownership/surface guards remain. Stub-reference C# 5 compilation and
-27 offline scenarios (75 assertions) passed. UBOAT compilation and in-game
-menu/audio validation remain pending.
+Clears lingering exterior wash when returning to the submerged hydrophone. When Uboats: Coop Multiplayer 2.0 is running, the standalone copy yields for that launch and explains the handoff at the main menu. The launcher selection stays saved.
 
 ## World War Radio Load Fix
 

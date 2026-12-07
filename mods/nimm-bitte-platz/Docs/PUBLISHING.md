@@ -1,20 +1,18 @@
-# Testing 1.4.3-test
+# Verifying 1.5
 
-Use the existing Workshop item **3810668782** after testing. This package has
-not been published to Steam. Preserve its author, license and preview.
+Use the existing Workshop item **3810668782** and preserve the author and license. For the archive, use the trimmed 1.5 ZIP and updated artwork.
 
 1. Fully quit UBOAT. Replace the local mod folder with this package and enable
    only one NBP copy. Allow Reflection and IO as before.
 2. Enable MP 2.0 and NBP. Start the game. Expect one native main-menu notice;
-   logs should show NBP 1.4.3-test build 20261206.1, AUTO-DISABLED and HANDOFF.
+   logs should show NBP 1.5 build 20261206.5, AUTO-DISABLED and HANDOFF.
    Check for compiler or installation errors. The launcher selections stay on.
 3. In MP Settings > Mods, NBP should show MP's on/off setting, not OWN COPY.
    With the MP fix on, enter the submerged hydrophone and return from map,
    section, orbit and officer selection. Check the audio on host and joiner.
 4. Repeat with the NBP/MP launcher order reversed. Both orders must leave the
    embedded fix available. Reopen the main menu: the notice must not repeat.
-5. Turn the MP hydrophone fix off, restart and repeat. The notice should say
-   MP's fix is off. Standalone NBP must remain inactive. Re-enable MP's setting
+5. Turn the MP hydrophone fix off, restart and repeat. The notice should point to Multiplayer’s built-in toggle. Standalone NBP must remain inactive. Re-enable MP's setting
    and restart to restore its built-in fix.
 6. Fully quit, disable MP only, and restart with NBP still selected. Expect
    READY and no MP notice. Confirm standalone correction works, its previous

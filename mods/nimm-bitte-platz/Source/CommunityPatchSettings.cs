@@ -10,7 +10,7 @@ namespace UBOAT.Mods.HydrophoneSurfaceNoiseFix
     [NonSerializedInGameState]
     public static class CommunityPatchSettings
     {
-        public static string ModName { get { return "Nimm Bitte Platz"; } }
+        public static string ModName { get { return ModInfo.Name; } }
         public static string Category { get { return "Audio"; } }
         public static string Description
         {
@@ -26,7 +26,7 @@ namespace UBOAT.Mods.HydrophoneSurfaceNoiseFix
             ModSettings.EnsureLoaded();
             return new object[]
             {
-                new object[] { "bool", "FixEnabled", "Hydrophone correction",
+                new object[] { "bool", "FixEnabled", ModInfo.Name,
                     MultiplayerCompatibility.IsYielding ? MultiplayerCompatibility.Status
                         : "While this mod is enabled in the launcher, correct submerged hydrophone ambience. Turning this off immediately releases the correction.",
                     new Func<object>(delegate { return ModSettings.Enabled && !MultiplayerCompatibility.IsYielding; }),
