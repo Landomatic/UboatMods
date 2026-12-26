@@ -1,0 +1,7 @@
+World War Radio – Speaker Fix 0.1.2
+
+Reduced the work the fix does during normal play. It now reconnects the radio and speakers when you load a save, change boats or replace equipment. A lightweight once-per-second check catches missed changes.
+
+Tested on an existing career from Type IX to Type IID and back. Normal weak-signal static and World War Radio’s volume controls are unchanged. Multiplayer verification is pending.
+
+Requires MaGlas’s World War Radio. Load Speaker Fix anywhere after it. Skip this standalone fix if you use the private WWR build with the fix integrated.

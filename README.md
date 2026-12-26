@@ -14,7 +14,13 @@ Latest stable release: [1.5 source and instructions](mods/nimm-bitte-platz) · [
 
 Clears lingering exterior wash when returning to the submerged hydrophone. When Uboats: Coop Multiplayer 2.0 is running, the standalone copy yields for that launch and explains the handoff at the main menu. The launcher selection stays saved.
 
-## World War Radio Load Fix
+## World War Radio - Speaker Fix
+
+[0.1.2 source and instructions](mods/world-war-radio-speaker-fix) · [Install ZIP](packages/world-war-radio-speaker-fix/0.1.2/WorldWarRadio-SpeakerFix-0.1.2.zip) · [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3836632681)
+
+Fixes static that persists after a save load or boat change. Enable it after MaGlas's [World War Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=3342143865) in an existing WWR career. Version 0.1.2 removes two per-frame checks. Tested offline across Type IX and IID hulls. Multiplayer verification is pending.
+
+### Earlier World War Radio Load Fix
 
 [0.1.0 source and instructions](mods/world-war-radio-load-fix) · [Install ZIP](packages/world-war-radio-load-fix/0.1.0/LandomaticWorldWarRadioLoadFix-0.1.0.zip)
 

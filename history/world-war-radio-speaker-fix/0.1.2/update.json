@@ -1,0 +1,36 @@
+{
+  "project": "WorldWarRadioSpeakerFix",
+  "version": "0.1.2",
+  "steamFileId": 3836632681,
+  "requires": 3342143865,
+  "change": "Rebind on load, hull and equipment changes. Replace two per-frame binding hooks with event callbacks and a once-per-second reference check.",
+  "validation": {
+    "compile": "Compiled against installed UBOAT assemblies.",
+    "offline": "Both ZIPs verified against source and Workshop ID.",
+    "game": "Offline Type IX to IID and back. Radio, speaker and range references matched after both transitions.",
+    "performance": "Public SoundMixer.Update averaged 0.097 ms per call in the 27 of 45 gameplay windows where listed. This includes upstream work. One 26 ms peak near playlist replacement needs follow-up.",
+    "multiplayer": "Unverified"
+  },
+  "files": {
+    "Docs/Workshop-ChangeNotes.txt": "628d81d731c05a5f2944f0e140265b40e259de8b50c258dafa60c61eeb5720b4",
+    "Docs/Workshop-Description.txt": "06a4a6ed0af0c62ddfe15cc86d107daf9c3e87bbd2fe6526d3b0ac1f7d967d6e",
+    "LICENSE": "cc8a88f0818d54501786dadcaa73766c2ac994d6aa5a8000c1e86a19fb757542",
+    "Manifest.json": "61cbf28fc6a0571cbe9bd4daad3177ed397497fd97b33d633763168d061d6a87",
+    "NOTICE.txt": "71ba010ec130fabce9785a5916fee361f282768596e1948035ae1533fddb9095",
+    "Preview.jpg": "bbe6058004f73d12162b131cefa1e1f0c18f0eed0281b2c484d11042148818f2",
+    "README.txt": "0e6b3aea2d9d7b992b0de687b770efb964bd909dda6be1a4157acfb3f8581f93",
+    "Source/SpeakerFix.cs": "c93505ad502ab130340e4d735a7916ef7ecad165c90c4e8be4e00ab90a3c5edf"
+  },
+  "artifacts": [
+    {
+      "filename": "WorldWarRadio-SpeakerFix-0.1.2-Workshop.zip",
+      "sha256": "121ee251b98cb43a619c3392f56bb838cfd83ce2adf469e53c7807e11cd9c636",
+      "size_bytes": 91968
+    },
+    {
+      "filename": "WorldWarRadio-SpeakerFix-0.1.2.zip",
+      "sha256": "edb5599f312dbf5c331d2c511dec8209db3de06285d978e69078593a641f5204",
+      "size_bytes": 101502
+    }
+  ]
+}
