@@ -1,0 +1,17 @@
+{
+  "name": "World War Radio - Private Test",
+  "version": "1.0.30",
+  "description": "Adds Radiostations for: Denmark, England, Finland, France, Germany, Greece, Ireland, Italy, Japan, Netherlands, Norway, Poland, Portugal, Russia, Spain, Sweden, USA",
+  "author": "MaGlas, with fixes by Landomatic",
+  "supportedGameVersions": [
+    "2025.1",
+    "2025.2",
+    "2026.1"
+  ],
+  "assemblyName": "WorldWarRadioPrivateTest",
+  "permissions": [
+    "Reflection",
+    "IO"
+  ],
+  "steamFileId": 3842066441
+}

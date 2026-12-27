@@ -66,6 +66,7 @@ These are recovered source snapshots, including experimental and diagnostic buil
 | [UZO Null Data Guard](mods/uzo-null-data-guard) | `0.2.0-test` | Landomatic mod |
 | [Engine Transition Glide](mods/engine-transition-glide) | `0.2.0-draft` | Landomatic mod |
 | [Landomatic Patch Profiler](mods/landomatic-patch-profiler) | `1.0.0` | Landomatic diagnostic tool |
+| [World War Radio integrated fixes](contributions/world-war-radio/integrated-1.0.30/) | `1.0.30` | Code-only contribution to MaGlas's mod. Multiplayer testing pending. |
 | [Wolfpack Atlantik patrol-overlay contribution](contributions/wolfpack-atlantik/universal-patrol-overlay-guard) | `universal-patrol-overlay-guard-candidate` | Contribution to Pingu's upstream mod |
 | [Type IXC40 280m - UBE Compatibility](contributions/type-ixc40-280m-ube-compatibility) | `1.0` | Compatibility contribution |
 
