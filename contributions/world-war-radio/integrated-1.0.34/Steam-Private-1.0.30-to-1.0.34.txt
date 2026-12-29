@@ -1,0 +1,27 @@
+[h1]World War Radio | Private Test 1.0.34[/h1]
+Changes since 1.0.30
+
+[h2]Stations and saved careers[/h2]
+[list]
+[*]Added Cape Town for eligible existing WWR careers. Reception still depends on the date and your boat’s position.
+[*]Corrected Radio Berlin’s September 1943 start date and improved the automatic changeover between broadcasts.
+[*]Repaired saved playlist references for BBC, Paris and CBS after broadcast folders were renamed. This restores nine missing Paris recordings in affected saves.
+[*]Updated German and Dutch music selections and removed a retired German track from affected saved playlists.
+[/list]
+
+[h2]Radio and MP gramophone[/h2]
+[list]
+[*]Improved switching between records and radio stations. A radio track that finishes loading late is now prevented from taking over a newly selected record.
+[*]Renamed Radio Volume to [b]Playback Volume[/b]. It controls radio music, MP gramophone playback, radio static and switching sounds. Custom radar chirps retain their own volume control.
+[*]Radio static now fades down with the music during radar warnings.
+[/list]
+
+[h2]Radar detector[/h2]
+[list]
+[*]Reduced repeated text alerts and duplicate chirps when multiple detectors report the same contact or you cycle through modes.
+[*]Updated the radio menu and Dusty’s settings to use the same four labels. [b]Default - Music Off[/b] stops music during detection. [b]Muted[/b] silences detector chirps. [b]Duck Music - Every Chirp[/b] lowers music throughout detection. [b]Duck Music - Single Chirp[/b] lowers it briefly for each new contact.
+[*]Added separate controls for the radar badge and text notifications, including popups and log entries in Muted and Single Chirp modes.
+[*]Added four badge tooltip options. [b]Follow Game[/b] respects automatic contact settings. [b]Minimal[/b] reports detection only. [b]Bearings[/b] shows true and relative bearings. [b]Full[/b] adds available map estimates.
+[/list]
+
+[b]Testing an existing WWR career?[/b] Keep a backup and save to a new slot after loading. Please enable only one version of World War Radio. For multiplayer testing, use the same build for the host and all joiners and report any differences between host and joiner playback.
